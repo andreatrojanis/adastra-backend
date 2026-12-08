@@ -6,10 +6,10 @@
 <title>START ON — Pre-verifica Finanziabilità | AdAstra</title>
 <style>
   * { box-sizing:border-box; margin:0; padding:0; }
-  html, body { min-height:100%; background:#f8f6f2; font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; }
+  html, body { min-height:100%; background:#f5f8fa; font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; }
   .page-header {
     background:#fff;
-    border-bottom:1px solid rgba(201,168,76,0.2);
+    border-bottom:1px solid rgba(71,100,116,0.2);
     padding:18px 40px;
     display:flex;
     align-items:center;
@@ -24,7 +24,7 @@
     color:#111;
     text-decoration:none;
   }
-  .page-logo span { color:#c9a84c; }
+  .page-logo span { color:#476474; }
   .page-back {
     font-family:'Avenir Next','Century Gothic',sans-serif;
     font-size:11px;
@@ -35,7 +35,7 @@
     text-decoration:none;
     transition:color 0.2s;
   }
-  .page-back:hover { color:#c9a84c; }
+  .page-back:hover { color:#476474; }
   .page-main {
     max-width:720px;
     margin:0 auto;
@@ -46,8 +46,57 @@
     .page-main { padding:40px 20px 80px; }
   }
 </style>
+<meta name="theme-color" content="#718e9f">
+<style id="starton-palette">
+
+/* STARTON — silver / slate / ice. Inline so closed routes need no asset bypass. */
+:root {
+  --starton-ink:#273640;
+  --starton-slate:#476474;
+  --starton-ice:#d5e9f6;
+  --starton-paper:#f5f8fa;
+  --starton-line:rgba(51,78,95,.18);
+  --starton-sheen:
+    radial-gradient(ellipse at 86% 30%,rgba(190,218,237,.68),transparent 48%),
+    radial-gradient(ellipse at 48% 90%,rgba(145,179,201,.40),transparent 60%),
+    linear-gradient(112deg,#476170 0%,#617e8e 55%,#7f9eaf 100%);
+  --starton-silver:linear-gradient(115deg,#e5edf2 0%,#f9fcfe 46%,#dce8f0 100%);
+  --text:#273640;
+  --text-dim:#52636f;
+  --text-muted:#627580;
+  --border:var(--starton-line);
+}
+html { color-scheme:light; }
+body { -webkit-font-smoothing:antialiased; }
+::selection { color:#fff; background:#476474; }
+:is(a,button,input,select,textarea):focus-visible {
+  outline:2px solid #547f98; outline-offset:4px;
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto !important; }
+  *,*::before,*::after { animation-duration:.01ms !important; animation-delay:0ms !important; transition-duration:.01ms !important; }
+  .reveal,.reveal-left,.reveal-right,.reveal-scale,.hero h1 .word,.hero-eyebrow,.hero-sub,.hero-actions,.stats-strip {
+    opacity:1 !important; transform:none !important;
+  }
+}
+
+body { color:var(--starton-ink); background:radial-gradient(ellipse 75% 420px at 85% 0%,#dce8f0,transparent),var(--starton-paper); }
+.page-header { background:var(--starton-silver); border-bottom-color:var(--starton-line); }
+.page-header :is(.logo,.page-logo) { color:var(--starton-ink); }
+.page-header :is(.logo,.page-logo) span { color:var(--starton-slate); }
+.page-header :is(.back-link,.page-back) { color:#526a79; }
+.opt.sel,.scl.sel,#aw-wizard .opt.selected,#aw-wizard .scale-opt.selected { background:var(--starton-silver); border-color:#69899e; }
+.opt:hover { background:#edf4f9; }
+.info-box,.section-item,.stat-card,.inter-box,.gate-profile,.price-box { border-color:var(--starton-line); }
+.info-box,.section-item,.stat-card { background:linear-gradient(120deg,#fff,#f0f5f8); }
+.gate-profile,.inter-box { background:var(--starton-silver); }
+.btn-main,#aw-wizard .btn-continue { background:var(--starton-sheen); color:#fff; }
+.btn-main:hover,#aw-wizard .btn-continue:hover { background:linear-gradient(110deg,#3b5668,#728fa4); }
+:is(input,textarea,select) { accent-color:var(--starton-slate); }
+
+</style>
 </head>
-<body>
+<body data-starton-theme="app" data-starton-page="starton(1)">
 
 <header class="page-header">
   <a href="https://andreatrojanis1.wixsite.com/website-6" class="page-logo">A D A<span>S</span>T R A</a>
@@ -58,10 +107,10 @@
 <div id="aw-wizard" style="max-width:680px;margin:0 auto;">
 <style>
 :root {
-  --gold: #c9a84c;
-  --gold-light: #a07820;
-  --gold-bg: #f0ece6;
-  --border: rgba(201,168,76,0.3);
+  --gold: #476474;
+  --gold-light: #4d697b;
+  --gold-bg: #eaf1f5;
+  --border: rgba(71,100,116,0.3);
   --fd: 'Avenir Next','Avenir','Century Gothic','Futura',sans-serif;
   --fb: 'Helvetica Neue','Helvetica',Arial,sans-serif;
   --text: #111;
@@ -74,7 +123,7 @@
 /* PROGRESS */
 #aw-wizard .progress-bar {
   height:3px;
-  background:rgba(201,168,76,0.15);
+  background:rgba(71,100,116,0.15);
   border-radius:2px;
   margin-bottom:48px;
   overflow:hidden;
@@ -147,7 +196,7 @@
   align-items:center;
   justify-content:space-between;
   padding:16px 20px;
-  border:1px solid rgba(201,168,76,0.25);
+  border:1px solid rgba(71,100,116,0.25);
   border-radius:var(--r);
   background:#fff;
   cursor:pointer;
@@ -163,7 +212,7 @@
 #aw-wizard .opt-icon { font-size:18px; flex-shrink:0; }
 #aw-wizard .opt-check {
   width:22px; height:22px;
-  border:1.5px solid rgba(201,168,76,0.3);
+  border:1.5px solid rgba(71,100,116,0.3);
   border-radius:50%;
   flex-shrink:0;
   display:flex;
@@ -187,7 +236,7 @@
 #aw-wizard .opt.multi-opt { }
 #aw-wizard .opt-square {
   width:22px; height:22px;
-  border:1.5px solid rgba(201,168,76,0.3);
+  border:1.5px solid rgba(71,100,116,0.3);
   border-radius:4px;
   flex-shrink:0;
   display:flex;
@@ -211,7 +260,7 @@
 #aw-wizard .q-textarea {
   width:100%;
   padding:16px 20px;
-  border:1px solid rgba(201,168,76,0.25);
+  border:1px solid rgba(71,100,116,0.25);
   border-radius:var(--r);
   background:#fff;
   font-family:var(--fb);
@@ -238,7 +287,7 @@
   flex:1;
   aspect-ratio:1;
   max-width:80px;
-  border:1.5px solid rgba(201,168,76,0.2);
+  border:1.5px solid rgba(71,100,116,0.2);
   border-radius:10px;
   background:#fff;
   display:flex;
@@ -371,7 +420,7 @@
   cursor:pointer;
   transition:all 0.25s;
 }
-#aw-wizard .btn-continue:hover { background:var(--gold-light); transform:translateY(-1px); box-shadow:0 8px 24px rgba(201,168,76,0.3); }
+#aw-wizard .btn-continue:hover { background:var(--gold-light); transform:translateY(-1px); box-shadow:0 8px 24px rgba(71,100,116,0.3); }
 #aw-wizard .btn-continue:disabled { opacity:0.4; cursor:not-allowed; transform:none; box-shadow:none; }
 #aw-wizard .btn-skip {
   font-family:var(--fb);
@@ -414,7 +463,7 @@
 #aw-wizard .q-input {
   width:100%;
   padding:16px 20px;
-  border:1px solid rgba(201,168,76,0.25);
+  border:1px solid rgba(71,100,116,0.25);
   border-radius:var(--r);
   background:#fff;
   font-family:var(--fb);
@@ -1000,7 +1049,7 @@ RISCHIO PRINCIPALE: ${answers['text_rischio']||'Non specificato'}`;
     return data.results;
   }
 
-  function scoreClass(s){ return s>=75?'color:#0a7f2e':s>=55?'color:#a07820':'color:#b00020'; }
+  function scoreClass(s){ return s>=75?'color:#0a7f2e':s>=55?'color:#4d697b':'color:#b00020'; }
   function scoreLabel(s){ return s>=75?'Alta coerenza':s>=55?'Coerenza media':'Coerenza debole'; }
 
   async function generateReport(){
@@ -1016,7 +1065,7 @@ RISCHIO PRINCIPALE: ${answers['text_rischio']||'Non specificato'}`;
     loadDiv.id='aw-loading';
     loadDiv.style.cssText='padding:40px 0;text-align:center;font-family:var(--fd);';
     loadDiv.innerHTML=`
-      <div id="aw-spinner" style="width:32px;height:32px;border:2px solid rgba(201,168,76,0.15);border-top-color:var(--gold);border-radius:50%;animation:awSpin .7s linear infinite;margin:0 auto 16px;"></div>
+      <div id="aw-spinner" style="width:32px;height:32px;border:2px solid rgba(71,100,116,0.15);border-top-color:var(--gold);border-radius:50%;animation:awSpin .7s linear infinite;margin:0 auto 16px;"></div>
       <div style="font-size:11px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;">Panel AI in elaborazione</div>
       <div id="aw-agents" style="display:flex;flex-direction:column;gap:10px;max-width:380px;margin:0 auto;text-align:left;"></div>
       <style>@keyframes awSpin{to{transform:rotate(360deg);}}@keyframes awPulse{0%,100%{opacity:1;}50%{opacity:.25;}}</style>`;
@@ -1026,7 +1075,7 @@ RISCHIO PRINCIPALE: ${answers['text_rischio']||'Non specificato'}`;
     AGENT_NAMES.forEach((name,i)=>{
       const row = document.createElement('div');
       row.style.cssText='display:flex;align-items:center;gap:10px;';
-      row.innerHTML=`<div id="aw-dot-${i}" style="width:7px;height:7px;border-radius:50%;background:rgba(201,168,76,0.15);flex-shrink:0;transition:background .3s;"></div><span style="font-family:var(--fd);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#111;min-width:180px;">${name}</span><span id="aw-st-${i}" style="font-family:var(--fb);font-size:12px;color:#888;">In attesa...</span>`;
+      row.innerHTML=`<div id="aw-dot-${i}" style="width:7px;height:7px;border-radius:50%;background:rgba(71,100,116,0.15);flex-shrink:0;transition:background .3s;"></div><span style="font-family:var(--fd);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#111;min-width:180px;">${name}</span><span id="aw-st-${i}" style="font-family:var(--fb);font-size:12px;color:#888;">In attesa...</span>`;
       agentsDiv.appendChild(row);
     });
 
@@ -1060,7 +1109,7 @@ RISCHIO PRINCIPALE: ${answers['text_rischio']||'Non specificato'}`;
     rep.style.cssText='padding:0;font-family:var(--fb);';
 
     const fd="font-family:'Avenir Next','Avenir','Century Gothic','Futura',sans-serif";
-    const gold='#c9a84c';const goldBg='#f0ece6';const border='rgba(201,168,76,0.25)';
+    const gold='#476474';const goldBg='#eaf1f5';const border='rgba(71,100,116,0.25)';
 
     const agentCards = results.map((r,i)=>{
       let body=`<p style="margin:0 0 8px;">${r.sintesi}</p>`;
@@ -1101,7 +1150,7 @@ RISCHIO PRINCIPALE: ${answers['text_rischio']||'Non specificato'}`;
           <div style="font-size:11px;color:#888;margin-top:4px;">${scoreLabel(synth.scoreSS)}</div>
         </div>
       </div>
-      <div style="border:1px solid rgba(201,168,76,0.4);border-radius:12px;padding:20px 24px;background:${goldBg};margin-bottom:12px;">
+      <div style="border:1px solid rgba(71,100,116,0.4);border-radius:12px;padding:20px 24px;background:${goldBg};margin-bottom:12px;">
         <div style="${fd};font-size:9px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:${gold};margin-bottom:10px;">Sintesi del panel — Decisione finale</div>
         <div style="font-size:13px;font-weight:300;color:#333;line-height:1.75;">${synthBody}</div>
       </div>

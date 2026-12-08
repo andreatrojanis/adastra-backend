@@ -2,30 +2,27 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Starton — Investor Overview</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    --cream: #f0ece3;
-    --cream2: #e8e3d8;
-    --cream3: #ddd8cc;
-    --gold: #c9a84c;
-    --gold-dim: rgba(201,168,76,0.12);
-    --gold-border: rgba(201,168,76,0.25);
-    --text: #1a1a1a;
-    --text-dim: rgba(26,26,26,0.5);
-    --text-muted: rgba(26,26,26,0.55);
-    --border: rgba(26,26,26,0.1);
+    --cream: #f5f8fa;
+    --cream2: #eaf0f4;
+    --cream3: #bdcbd4;
+    --gold: #476474;
+    --gold-dim: rgba(71,100,116,0.12);
+    --gold-border: rgba(71,100,116,0.25);
+    --text: #273640;
+    --text-dim: rgba(39,54,64,0.5);
+    --text-muted: rgba(39,54,64,0.55);
+    --border: rgba(39,54,64,0.1);
     --fv: 'Avenir Next', 'Avenir', 'Century Gothic', 'Futura', sans-serif;
     --fb: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   }
   body { background:var(--cream); color:var(--text); font-family:var(--fb); font-weight:300; line-height:1.7; overflow-x:hidden; }
   body::before { content:''; position:fixed; inset:0; z-index:0; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.025'/%3E%3C/svg%3E"); pointer-events:none; }
-
-  .nav-claim { font-family: "Amatic SC", cursive; font-size: 15px; font-weight: 700; letter-spacing: 0.25em; color: var(--gold); text-transform: uppercase; display: block; margin-top: 2px; line-height: 1.2; }
-  nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:20px 80px; background:rgba(240,236,227,0.92); backdrop-filter:blur(16px); border-bottom:1px solid var(--border); }
+  nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:20px 80px; background:rgba(245,248,250,0.92); backdrop-filter:blur(16px); border-bottom:1px solid var(--border); }
   .nav-logo { font-family:var(--fv); font-size:12px; font-weight:400; letter-spacing:0.45em; color:var(--text); }
   .nav-tag { font-family:var(--fv); font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); border:1px solid var(--gold-border); padding:5px 12px; }
 
@@ -78,7 +75,7 @@
   .layer { display:grid; grid-template-columns:48px 1fr; background:var(--cream); transition:background 0.2s; }
   .layer:hover { background:var(--cream2); }
   .layer.gold { background:var(--gold-dim); }
-  .layer.gold:hover { background:rgba(201,168,76,0.18); }
+  .layer.gold:hover { background:rgba(71,100,116,0.18); }
   .l-num { display:flex; align-items:flex-start; justify-content:center; padding:22px 0; font-family:var(--fv); font-size:10px; color:var(--text-muted); border-right:1px solid var(--border); }
   .l-body { padding:22px 26px; }
   .l-title { font-family:var(--fv); font-size:14px; font-weight:400; color:var(--text); margin-bottom:5px; }
@@ -152,7 +149,6 @@
   .reveal.visible { opacity:1; transform:translateY(0); }
 
   @media(max-width:900px) {
-    .nav-claim { font-family: "Amatic SC", cursive; font-size: 15px; font-weight: 700; letter-spacing: 0.25em; color: var(--gold); text-transform: uppercase; display: block; margin-top: 2px; line-height: 1.2; }
   nav { padding:16px 24px; }
     .hero,.section { padding:80px 24px; }
     .two-col,.team-grid,.phases { grid-template-columns:1fr; gap:24px; }
@@ -161,13 +157,124 @@
     footer { flex-direction:column; gap:16px; padding:40px 24px; text-align:center; }
   }
 </style>
+<meta name="theme-color" content="#718e9f">
+<style id="starton-palette">
+
+/* STARTON — silver / slate / ice. Inline so closed routes need no asset bypass. */
+:root {
+  --starton-ink:#273640;
+  --starton-slate:#476474;
+  --starton-ice:#d5e9f6;
+  --starton-paper:#f5f8fa;
+  --starton-line:rgba(51,78,95,.18);
+  --starton-sheen:
+    radial-gradient(ellipse at 86% 30%,rgba(190,218,237,.68),transparent 48%),
+    radial-gradient(ellipse at 48% 90%,rgba(145,179,201,.40),transparent 60%),
+    linear-gradient(112deg,#476170 0%,#617e8e 55%,#7f9eaf 100%);
+  --starton-silver:linear-gradient(115deg,#e5edf2 0%,#f9fcfe 46%,#dce8f0 100%);
+  --text:#273640;
+  --text-dim:#52636f;
+  --text-muted:#627580;
+  --border:var(--starton-line);
+}
+html { color-scheme:light; }
+body { -webkit-font-smoothing:antialiased; }
+::selection { color:#fff; background:#476474; }
+:is(a,button,input,select,textarea):focus-visible {
+  outline:2px solid #547f98; outline-offset:4px;
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto !important; }
+  *,*::before,*::after { animation-duration:.01ms !important; animation-delay:0ms !important; transition-duration:.01ms !important; }
+  .reveal,.reveal-left,.reveal-right,.reveal-scale,.hero h1 .word,.hero-eyebrow,.hero-sub,.hero-actions,.stats-strip {
+    opacity:1 !important; transform:none !important;
+  }
+}
+
+body { background:var(--starton-paper); }
+body::after { display:none; }
+nav {
+  background:linear-gradient(110deg,rgba(150,176,192,.94),rgba(189,211,225,.93));
+  border-bottom-color:rgba(255,255,255,.32);
+}
+nav.scrolled { background:rgba(245,248,250,.94); border-bottom-color:var(--border); }
+nav .nav-logo { color:#1e303c; }
+nav .nav-cta { color:#273640; background:#fff; border:1px solid rgba(255,255,255,.7); border-radius:3px; }
+nav .nav-cta:hover { background:#e9f3f9; }
+nav .nav-investor { color:#273640 !important; border-color:rgba(39,54,64,.35) !important; border-radius:3px; }
+nav .nav-tag { color:#273640; border-color:rgba(39,54,64,.3); }
+.hero {
+  --text:#f9fcff; --text-dim:#f4f9fc; --text-muted:#e4f0f7;
+  --gold:#d5e9f6; --gold-light:#e4f2fc; --gold-border:rgba(236,246,253,.28); --gold-dim:rgba(235,246,255,.08);
+  position:relative; isolation:isolate; width:100vw; margin-left:calc(50% - 50vw);
+  padding:164px max(24px,calc((100vw - 1060px)/2 + 80px)) 104px;
+  background:var(--starton-sheen); border-bottom:1px solid rgba(218,233,243,.6);
+}
+.hero h1 { color:#fff; }
+.hero h1 em { color:#d5e9f6; }
+.hero-sub { color:#f4f9fc; font-weight:400; }
+.hero-sub strong { color:#fff; }
+.hero-eyebrow { color:#eff8ff; }
+.hero-bg-line,.hero-bg-line2 { background:linear-gradient(180deg,transparent,rgba(236,247,255,.28),transparent); }
+.hero-bg-line { right:11%; }
+.hero-bg-line2 { right:calc(11% + 45px); }
+.hero .stats-strip {
+  max-width:720px; background:rgba(230,244,253,.10); border-color:rgba(238,248,255,.28);
+  border-radius:5px; overflow:hidden; backdrop-filter:blur(10px);
+}
+.hero .h-stat { min-width:0; border-color:rgba(238,248,255,.25); padding:20px 18px; }
+.hero .h-stat:hover { background:rgba(237,247,254,.10); }
+.hero .h-stat-val { color:#fff; white-space:nowrap; }
+.hero .h-stat-label { color:#f2f8fc; }
+.hero .btn-primary,.cta-box .btn-primary { background:#fff; color:#273640; border-color:rgba(255,255,255,.8); border-radius:3px; }
+.hero .btn-primary:hover,.cta-box .btn-primary:hover { background:#e9f4fb; box-shadow:0 6px 22px rgba(28,51,67,.14); }
+.hero .btn-ghost { background:rgba(231,244,253,.08); color:#fff; border-color:rgba(244,251,255,.55); border-radius:3px; }
+.hero .btn-ghost:hover { background:rgba(231,244,253,.16); }
+.hero :is(a,button):focus-visible { outline-color:#fff; }
+.section { scroll-margin-top:88px; }
+.flow,.steps,.output-grid,.bandi-grid,.layers,.pricing-grid,.market-grid,.bandi-row,.team-grid,.phases,.agent-grid,.rev-grid {
+  border-color:var(--starton-line);
+}
+.flow-row.accent,.pricing-row.gold,.layer.gold,.quote-box,.feature-box { background:var(--starton-silver); }
+.output-card,.bando-card,.team-card,.m-card,.bando-item,.agent-card,.ai-card { background:linear-gradient(125deg,#f9fcfe,#edf3f7); }
+.output-card:hover,.bando-card:hover,.agent-card:hover { background:linear-gradient(125deg,#edf5fa,#dae7f0); }
+.cta-box {
+  --gold:#d5e9f6; --text:#fff; --text-dim:#f2f8fc; --gold-border:rgba(226,241,251,.25);
+  background:var(--starton-sheen); border-radius:5px; border-color:rgba(73,104,123,.2);
+}
+.cta-box::before { background:linear-gradient(90deg,transparent,#d8ecf9,transparent); }
+.cta-title { color:#fff; }
+.cta-sub { color:#f2f8fc; }
+footer { background:var(--starton-silver); }
+.table-scroll { width:100%; overflow-x:auto; }
+@media(max-width:900px) {
+  nav,nav.scrolled { padding:18px 24px; }
+  .hero { padding:126px 24px 72px; min-height:auto; }
+  .hero .stats-strip { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%; max-width:620px; }
+  .hero .h-stat:nth-child(2) { border-right:0; }
+  .hero .h-stat:nth-child(-n+2) { border-bottom:1px solid rgba(238,248,255,.25); }
+  .hero .h-stat-val { font-size:21px; }
+  .cta-box { padding:48px 24px; }
+  .table-scroll .vs-table { min-width:680px; }
+  body[data-starton-page="investitori"] .hero { padding-top:138px; }
+  body[data-starton-page="investitori"] .hero h1 { font-size:clamp(32px,6vw,54px); }
+}
+@media(max-width:480px) {
+  .hero h1 { font-size:clamp(30px,8.2vw,40px); }
+  .hero-sub { font-size:15px; line-height:1.75; }
+  .hero .hero-actions { gap:12px; }
+  .hero .btn-primary { padding:15px 20px; font-size:10px; }
+  .hero .btn-ghost { padding:15px 20px; font-size:10px; }
+  nav .nav-tag { max-width:55%; font-size:8px; letter-spacing:.08em; text-align:center; }
+}
+
+</style>
 </head>
-<body>
+<body data-starton-theme="marketing" data-starton-page="investitori">
 
 <nav>
   <div style="display:flex; flex-direction:column; gap:2px;">
     <div class="nav-logo">S T A R T O N</div>
-    <span class="nav-claim">From Know How to Know AI</span>
   </div>
   <div class="nav-tag">Investor Overview · Confidenziale</div>
 </nav>
@@ -577,7 +684,7 @@
     Matrice funzionale — funzioni core vs presidiate
   </div>
 
-  <table class="vs-table reveal">
+  <div class="table-scroll"><table class="vs-table reveal">
     <thead>
       <tr>
         <th style="width:24%">Funzione</th>
@@ -681,7 +788,7 @@
         <td style="text-align:center; font-size:11px; color:var(--text-muted);">No</td>
       </tr>
     </tbody>
-  </table>
+  </table></div>
 
   <!-- Formula -->
   <div style="margin-top:20px; border-left:2px solid var(--gold); padding:16px 20px; background:var(--gold-dim); font-family:var(--fv); font-size:13px; color:var(--text); line-height:1.65;" class="reveal">
@@ -700,7 +807,7 @@
     Modelli di revenue — confronto con i competitor
   </div>
 
-  <table class="vs-table reveal">
+  <div class="table-scroll"><table class="vs-table reveal">
     <thead>
       <tr>
         <th style="width:18%">Player</th>
@@ -753,7 +860,7 @@
         <td style="font-size:11px; padding:13px 18px; border-bottom:1px solid var(--border); color:var(--text);">La componente variabile del compenso è legata al risultato.</td>
       </tr>
     </tbody>
-  </table>
+  </table></div>
 
   <div style="margin-top:16px; border:1px solid var(--gold-border); background:var(--gold-dim); padding:20px 24px; font-family:var(--fv); font-size:13px; color:var(--text); line-height:1.65;" class="reveal">
     Il modello Starton combina una <strong>quota fissa per il servizio con una percentuale sul buon esito della pratica.</strong> La componente variabile collega una parte della remunerazione al risultato ottenuto dal cliente.
@@ -804,7 +911,7 @@
   <div class="section">
     <div class="section-tag">06b — Valuation per stadi</div>
     <h2 class="section-title">La delibera Invitalia<br><em>cambia la valuation.</em></h2>
-    <table class="vs-table reveal">
+    <div class="table-scroll"><table class="vs-table reveal">
       <thead>
         <tr>
           <th style="width:55%">Stato Starton</th>
@@ -819,7 +926,7 @@
         <tr><td class="feat">Delibera + partner B2B + primi ricavi</td><td class="col-s">€3M – €5M</td></tr>
         <tr><td class="feat">500k ARR + modello SaaS dimostrato</td><td class="col-s">€4M – €7M</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <div style="margin-top:16px; font-size:12px; color:var(--text-muted); font-family:var(--fv); letter-spacing:0.05em; border-left:2px solid var(--gold-border); padding-left:14px;">
       La delibera Invitalia non valuta la società come un fondo — certifica che progetto, team, spese, innovazione e piano economico hanno superato una valutazione formale e di merito. Questa è la leva negoziale.
     </div>
@@ -967,7 +1074,6 @@
 <footer>
   <div style="display:flex; flex-direction:column; gap:3px;">
     <div class="footer-logo">S T A R T O N</div>
-    <span class="nav-claim">From Know How to Know AI</span>
   </div>
   <div class="footer-copy">Documento confidenziale · Solo per investitori · 2026</div>
 </footer>
@@ -986,3 +1092,4 @@
 </script>
 </body>
 </html>
+

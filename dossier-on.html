@@ -6,8 +6,8 @@
 <title>START ON — Dossier ON Oltre Nuove Imprese</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{min-height:100%;background:#f8f6f2;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif}
-:root{--gold:#c9a84c;--gold-light:#a07820;--gold-bg:#f0ece6;--border:rgba(201,168,76,0.28);--radius:12px;--fd:'Avenir Next','Century Gothic',Futura,sans-serif;--fb:'Helvetica Neue',Arial,sans-serif}
+html,body{min-height:100%;background:#f5f8fa;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif}
+:root{--gold:#476474;--gold-light:#4d697b;--gold-bg:#eaf1f5;--border:rgba(71,100,116,0.28);--radius:12px;--fd:'Avenir Next','Century Gothic',Futura,sans-serif;--fb:'Helvetica Neue',Arial,sans-serif}
 .page-header{background:#fff;border-bottom:1px solid var(--border);padding:16px 40px;display:flex;align-items:center;justify-content:space-between}
 .logo{font-family:var(--fd);font-size:13px;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:#111;text-decoration:none}
 .logo span{color:var(--gold)}
@@ -38,13 +38,13 @@ html,body{min-height:100%;background:#f8f6f2;font-family:'Helvetica Neue',Helvet
 .section-status.done{color:#0a7f2e}
 .section-status.active{color:var(--gold)}
 .section-status.error{color:#b00020}
-.spinner{width:28px;height:28px;border:2px solid rgba(201,168,76,0.15);border-top-color:var(--gold);border-radius:50%;margin:0 auto 14px;animation:spin .7s linear infinite}
+.spinner{width:28px;height:28px;border:2px solid rgba(71,100,116,0.15);border-top-color:var(--gold);border-radius:50%;margin:0 auto 14px;animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .btn-main{padding:15px 32px;background:var(--gold);color:#fff;border:none;border-radius:999px;font-family:var(--fd);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:all .22s}
 .btn-main:hover{background:var(--gold-light);transform:translateY(-1px)}
 .btn-outline{padding:13px 28px;background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:999px;font-family:var(--fd);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:all .22s}
 .btn-outline:hover{background:var(--gold-bg)}
-.progress-bar{height:4px;background:rgba(201,168,76,0.12);border-radius:2px;margin-bottom:4px;overflow:hidden}
+.progress-bar{height:4px;background:rgba(71,100,116,0.12);border-radius:2px;margin-bottom:4px;overflow:hidden}
 .progress-fill{height:100%;background:var(--gold);border-radius:2px;transition:width .5s ease}
 .progress-label{font-family:var(--fd);font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);text-align:right;margin-bottom:20px}
 .done-card{border:1px solid rgba(10,127,46,0.2);border-radius:var(--radius);padding:24px;background:rgba(10,127,46,0.04);margin-bottom:20px;text-align:center}
@@ -52,10 +52,59 @@ html,body{min-height:100%;background:#f8f6f2;font-family:'Helvetica Neue',Helvet
 .done-title{font-family:var(--fd);font-size:16px;font-weight:600;color:#0a7f2e;margin-bottom:6px}
 .done-sub{font-family:var(--fb);font-size:13px;font-weight:300;color:#555;line-height:1.6}
 .badge-on{display:inline-block;padding:4px 14px;background:#0a7f2e;color:#fff;border-radius:999px;font-family:var(--fd);font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
-.disclaimer{margin-top:24px;padding:14px 16px;background:rgba(201,168,76,0.05);border-radius:8px;border:1px solid rgba(201,168,76,0.15);font-family:var(--fb);font-size:11px;font-weight:300;color:#888;line-height:1.6}
+.disclaimer{margin-top:24px;padding:14px 16px;background:rgba(71,100,116,0.05);border-radius:8px;border:1px solid rgba(71,100,116,0.15);font-family:var(--fb);font-size:11px;font-weight:300;color:#888;line-height:1.6}
+</style>
+<meta name="theme-color" content="#718e9f">
+<style id="starton-palette">
+
+/* STARTON — silver / slate / ice. Inline so closed routes need no asset bypass. */
+:root {
+  --starton-ink:#273640;
+  --starton-slate:#476474;
+  --starton-ice:#d5e9f6;
+  --starton-paper:#f5f8fa;
+  --starton-line:rgba(51,78,95,.18);
+  --starton-sheen:
+    radial-gradient(ellipse at 86% 30%,rgba(190,218,237,.68),transparent 48%),
+    radial-gradient(ellipse at 48% 90%,rgba(145,179,201,.40),transparent 60%),
+    linear-gradient(112deg,#476170 0%,#617e8e 55%,#7f9eaf 100%);
+  --starton-silver:linear-gradient(115deg,#e5edf2 0%,#f9fcfe 46%,#dce8f0 100%);
+  --text:#273640;
+  --text-dim:#52636f;
+  --text-muted:#627580;
+  --border:var(--starton-line);
+}
+html { color-scheme:light; }
+body { -webkit-font-smoothing:antialiased; }
+::selection { color:#fff; background:#476474; }
+:is(a,button,input,select,textarea):focus-visible {
+  outline:2px solid #547f98; outline-offset:4px;
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto !important; }
+  *,*::before,*::after { animation-duration:.01ms !important; animation-delay:0ms !important; transition-duration:.01ms !important; }
+  .reveal,.reveal-left,.reveal-right,.reveal-scale,.hero h1 .word,.hero-eyebrow,.hero-sub,.hero-actions,.stats-strip {
+    opacity:1 !important; transform:none !important;
+  }
+}
+
+body { color:var(--starton-ink); background:radial-gradient(ellipse 75% 420px at 85% 0%,#dce8f0,transparent),var(--starton-paper); }
+.page-header { background:var(--starton-silver); border-bottom-color:var(--starton-line); }
+.page-header :is(.logo,.page-logo) { color:var(--starton-ink); }
+.page-header :is(.logo,.page-logo) span { color:var(--starton-slate); }
+.page-header :is(.back-link,.page-back) { color:#526a79; }
+.opt.sel,.scl.sel,#aw-wizard .opt.selected,#aw-wizard .scale-opt.selected { background:var(--starton-silver); border-color:#69899e; }
+.opt:hover { background:#edf4f9; }
+.info-box,.section-item,.stat-card,.inter-box,.gate-profile,.price-box { border-color:var(--starton-line); }
+.info-box,.section-item,.stat-card { background:linear-gradient(120deg,#fff,#f0f5f8); }
+.gate-profile,.inter-box { background:var(--starton-silver); }
+.btn-main,#aw-wizard .btn-continue { background:var(--starton-sheen); color:#fff; }
+.btn-main:hover,#aw-wizard .btn-continue:hover { background:linear-gradient(110deg,#3b5668,#728fa4); }
+:is(input,textarea,select) { accent-color:var(--starton-slate); }
+
 </style>
 </head>
-<body>
+<body data-starton-theme="app" data-starton-page="dossier-on">
 <header class="page-header">
   <a href="index.html" class="logo">S T A R T <span>O</span> N</a>
   <a class="back-link" onclick="history.back()">← Torna al report</a>
@@ -359,3 +408,4 @@ if(data){
 </script>
 </body>
 </html>
+

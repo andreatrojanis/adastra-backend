@@ -6,28 +6,74 @@
 <title>MIRAGE — Test Fase 1</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:monospace;background:#0d0d0d;color:#ddd;padding:24px;font-size:13px;line-height:1.5}
-h1{color:#c9a84c;letter-spacing:.2em;font-size:13px;margin-bottom:4px}
-p.sub{color:#666;font-size:11px;margin-bottom:16px}
+body{font-family:monospace;background:#142733;color:#ddd;padding:24px;font-size:13px;line-height:1.5}
+h1{color:#bed6e6;letter-spacing:.2em;font-size:13px;margin-bottom:4px}
+p.sub{color:#adc2d0;font-size:11px;margin-bottom:16px}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-button{padding:8px 16px;background:#c9a84c;color:#111;border:none;border-radius:6px;cursor:pointer;font-family:monospace;font-weight:bold;font-size:12px}
-button.sec{background:#222;color:#c9a84c;border:1px solid #c9a84c}
+button{padding:8px 16px;background:#bed6e6;color:#20323e;border:none;border-radius:6px;cursor:pointer;font-family:monospace;font-weight:bold;font-size:12px}
+button.sec{background:#385363;color:#bed6e6;border:1px solid #bed6e6}
 button:disabled{opacity:.4;cursor:not-allowed}
-.section{margin:18px 0 8px;color:#c9a84c;font-size:11px;letter-spacing:.15em;text-transform:uppercase;border-bottom:1px solid #222;padding-bottom:4px}
-.box{background:#161616;border-radius:6px;padding:10px 12px;margin:6px 0}
+.section{margin:18px 0 8px;color:#bed6e6;font-size:11px;letter-spacing:.15em;text-transform:uppercase;border-bottom:1px solid #385363;padding-bottom:4px}
+.box{background:#203746;border-radius:6px;padding:10px 12px;margin:6px 0}
 .ok{border-left:3px solid #2e7d32}
 .fail{border-left:3px solid #c62828;color:#ef9a9a}
-.pending{border-left:3px solid #c9a84c;color:#c9a84c}
+.pending{border-left:3px solid #bed6e6;color:#bed6e6}
 table{width:100%;border-collapse:collapse;font-size:11px;margin-top:6px}
-th,td{padding:4px 6px;text-align:center;border-bottom:1px solid #222}
-th{color:#666;font-weight:normal}
-td.l{text-align:left;color:#ccc}
+th,td{padding:4px 6px;text-align:center;border-bottom:1px solid #385363}
+th{color:#adc2d0;font-weight:normal}
+td.l{text-align:left;color:#e2edf5}
 .hot{color:#ef9a9a;font-weight:bold}
-.gold{color:#c9a84c;font-weight:bold}
-.dim{color:#666}
+.gold{color:#bed6e6;font-weight:bold}
+.dim{color:#adc2d0}
+</style>
+<meta name="theme-color" content="#718e9f">
+<style id="starton-palette">
+
+/* STARTON — silver / slate / ice. Inline so closed routes need no asset bypass. */
+:root {
+  --starton-ink:#273640;
+  --starton-slate:#476474;
+  --starton-ice:#d5e9f6;
+  --starton-paper:#f5f8fa;
+  --starton-line:rgba(51,78,95,.18);
+  --starton-sheen:
+    radial-gradient(ellipse at 86% 30%,rgba(190,218,237,.68),transparent 48%),
+    radial-gradient(ellipse at 48% 90%,rgba(145,179,201,.40),transparent 60%),
+    linear-gradient(112deg,#476170 0%,#617e8e 55%,#7f9eaf 100%);
+  --starton-silver:linear-gradient(115deg,#e5edf2 0%,#f9fcfe 46%,#dce8f0 100%);
+  --text:#273640;
+  --text-dim:#52636f;
+  --text-muted:#627580;
+  --border:var(--starton-line);
+}
+html { color-scheme:light; }
+body { -webkit-font-smoothing:antialiased; }
+::selection { color:#fff; background:#476474; }
+:is(a,button,input,select,textarea):focus-visible {
+  outline:2px solid #547f98; outline-offset:4px;
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto !important; }
+  *,*::before,*::after { animation-duration:.01ms !important; animation-delay:0ms !important; transition-duration:.01ms !important; }
+  .reveal,.reveal-left,.reveal-right,.reveal-scale,.hero h1 .word,.hero-eyebrow,.hero-sub,.hero-actions,.stats-strip {
+    opacity:1 !important; transform:none !important;
+  }
+}
+
+html { color-scheme:dark; }
+body { background:radial-gradient(ellipse at top right,#355267,transparent 65%),#142733; color:#e7f1f8; }
+h1,.section,.gold,.pending { color:#bed6e6; }
+button { background:#bed6e6; color:#20323e; }
+button.sec { background:#203746; color:#bed6e6; border-color:#7c9aaf; }
+.box,.test { background:#203746; }
+.dim,.log,p.sub { color:#adc2d0; }
+th { color:#adc2d0; }
+td.l { color:#e2edf5; }
+@media(max-width:600px) { body { padding:20px 16px; } table { display:block; overflow-x:auto; } }
+
 </style>
 </head>
-<body>
+<body data-starton-theme="diagnostics" data-starton-page="test-mirage">
 <h1>M I R A G E — TEST FASE 5.3</h1>
 <p class="sub">Stessi 3 scenari di test.html · endpoint /api/analyze-mirage · non tocca la produzione</p>
 
@@ -198,7 +244,7 @@ async function runPhase2(neutral){
       // ── RELEASE GATE (Fase 3) ──
       if(data.gate){
         const g=data.gate;
-        const col={STABLE_OUTPUT:'#81c784',ANNOTATED_OUTPUT:'#c9a84c',UNCERTAIN_STATE:'#ef9a9a',QUARANTINED_OUTPUT:'#ef9a9a'}[g.state]||'#ddd';
+        const col={STABLE_OUTPUT:'#81c784',ANNOTATED_OUTPUT:'#bed6e6',UNCERTAIN_STATE:'#ef9a9a',QUARANTINED_OUTPUT:'#ef9a9a'}[g.state]||'#ddd';
         h+='<div style="margin:10px 0;padding:10px 12px;border:1px solid '+col+';border-radius:6px">'+
           '<b style="color:'+col+';font-size:14px">GATE: '+g.state+'</b>'+
           ' <span class="dim">· score sintetico (con C_AAA) '+(g.synthetic_score!=null?Math.round(g.synthetic_score*100):'—')+'/100 · soglia accettazione '+Math.round(g.gate_profile.acceptance_threshold*100)+'</span>'+
@@ -233,7 +279,7 @@ async function runPhase2(neutral){
 
 /* ── FASE 4: primo stadio → payload → routing selettivo → gate ── */
 function gateBox(g){
-  const col={STABLE_OUTPUT:'#81c784',ANNOTATED_OUTPUT:'#c9a84c',UNCERTAIN_STATE:'#ef9a9a',QUARANTINED_OUTPUT:'#ef9a9a'}[g.state]||'#ddd';
+  const col={STABLE_OUTPUT:'#81c784',ANNOTATED_OUTPUT:'#bed6e6',UNCERTAIN_STATE:'#ef9a9a',QUARANTINED_OUTPUT:'#ef9a9a'}[g.state]||'#ddd';
   return '<div style="margin:10px 0;padding:10px 12px;border:1px solid '+col+';border-radius:6px">'+
     '<b style="color:'+col+';font-size:14px">GATE: '+g.state+'</b>'+
     ' <span class="dim">· score sintetico '+(g.synthetic_score!=null?Math.round(g.synthetic_score*100):'—')+'/100 · criteri '+g.criteria_version+'</span><br>'+
@@ -291,7 +337,7 @@ async function runPhase4Inner(tamper){
         ((r.outcome_determined_by||[]).length?'<br><span class="dim">Esito già determinato: '+r.outcome_determined_by.join(', ')+' nettamente sotto soglia con agenti concordi'+
           ((r.aaa_objections_not_rechecked||[]).length?' · obiezioni del Devil non rivalutate: '+r.aaa_objections_not_rechecked.join(', '):'')+'</span>':'')+
         '<br>Chiamate ai modelli: <span class="gold">'+c.total+'</span> invece di '+c.full_mode+' · risparmiate <span class="gold">'+c.saved_vs_full+'</span>';
-      h+='<div style="margin:8px 0;padding:8px 10px;background:#111;border-radius:6px;font-size:11px">'+
+      h+='<div style="margin:8px 0;padding:8px 10px;background:#20323e;border-radius:6px;font-size:11px">'+
         '<b class="gold">Conflict Execution Payload</b> '+(v.valid?'<span style="color:#81c784">✓ validato</span>':'<span class="hot">✗ NON valido: '+v.errors.join('; ')+'</span>')+
         '<br>execution_id '+pl.execution_id.slice(0,8)+'… · conflict_mask '+pl.conflict_mask+' · recheck '+pl.required_recheck_mode+
         '<br>dimensioni autorizzate: '+(pl.conflict_dimension_ids.join(', ')||'—')+' · vietate: '+(pl.forbidden_dimensions.join(', ')||'—')+
@@ -325,3 +371,4 @@ async function runPhase4Inner(tamper){
 </script>
 </body>
 </html>
+

@@ -6,8 +6,8 @@
 <title>[MIRAGE PROVA] STARTON — Analisi Finanziabilità</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{min-height:100%;background:#f8f6f2;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif}
-:root{--gold:#c9a84c;--gold-light:#a07820;--gold-bg:#f0ece6;--border:rgba(201,168,76,0.28);--radius:12px;--fd:'Avenir Next','Century Gothic',Futura,sans-serif;--fb:'Helvetica Neue',Arial,sans-serif}
+html,body{min-height:100%;background:#f5f8fa;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif}
+:root{--gold:#476474;--gold-light:#4d697b;--gold-bg:#eaf1f5;--border:rgba(71,100,116,0.28);--radius:12px;--fd:'Avenir Next','Century Gothic',Futura,sans-serif;--fb:'Helvetica Neue',Arial,sans-serif}
 .page-header{background:#fff;border-bottom:1px solid var(--border);padding:16px 40px;display:flex;align-items:center;justify-content:space-between}
 .logo{font-family:var(--fd);font-size:13px;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:#111;text-decoration:none}
 .logo span{color:var(--gold)}
@@ -21,7 +21,7 @@ html,body{min-height:100%;background:#f8f6f2;font-family:'Helvetica Neue',Helvet
 }
 @media(max-width:600px){.page-header{padding:14px 20px}.page-main{padding:32px 16px 80px}}
 #wiz-prog-label{font-family:var(--fd);font-size:10px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);text-align:right;margin-bottom:6px}
-#wiz-prog-bar{height:3px;background:rgba(201,168,76,0.12);border-radius:2px;margin-bottom:2rem;overflow:hidden}
+#wiz-prog-bar{height:3px;background:rgba(71,100,116,0.12);border-radius:2px;margin-bottom:2rem;overflow:hidden}
 #wiz-prog-fill{height:100%;background:var(--gold);border-radius:2px;transition:width .4s ease}
 .wiz-nav{display:flex;align-items:center;margin-bottom:1.5rem}
 #wiz-back{font-family:var(--fd);font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#999;background:none;border:none;cursor:pointer;padding:0}
@@ -95,23 +95,72 @@ html,body{min-height:100%;background:#f8f6f2;font-family:'Helvetica Neue',Helvet
 .price-detail{font-size:12px;color:#666;text-align:right;line-height:1.6}
 .platform-note{font-size:11px;color:#bbb;text-align:center;margin-top:8px}
 #wiz-loading{display:none;padding:2rem 0;text-align:center}
-.spinner{width:28px;height:28px;border:2px solid rgba(201,168,76,0.15);border-top-color:var(--gold);border-radius:50%;margin:0 auto 14px;animation:spin .7s linear infinite}
+.spinner{width:28px;height:28px;border:2px solid rgba(71,100,116,0.15);border-top-color:var(--gold);border-radius:50%;margin:0 auto 14px;animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .loading-title{font-family:var(--fd);font-size:11px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
 .agents-list{display:flex;flex-direction:column;gap:10px;max-width:380px;margin:0 auto;text-align:left}
 .agent-row{display:flex;align-items:center;gap:10px}
-.agent-dot{width:7px;height:7px;border-radius:50%;background:rgba(201,168,76,0.15);flex-shrink:0;transition:background .3s}
+.agent-dot{width:7px;height:7px;border-radius:50%;background:rgba(71,100,116,0.15);flex-shrink:0;transition:background .3s}
 .agent-dot.active{background:var(--gold);animation:pulse .9s ease-in-out infinite}
 .agent-dot.done{background:#0a7f2e;animation:none}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
 .agent-name{font-family:var(--fd);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#111;min-width:180px}
 .agent-status{font-size:12px;color:#888}
 </style>
+<meta name="theme-color" content="#718e9f">
+<style id="starton-palette">
+
+/* STARTON — silver / slate / ice. Inline so closed routes need no asset bypass. */
+:root {
+  --starton-ink:#273640;
+  --starton-slate:#476474;
+  --starton-ice:#d5e9f6;
+  --starton-paper:#f5f8fa;
+  --starton-line:rgba(51,78,95,.18);
+  --starton-sheen:
+    radial-gradient(ellipse at 86% 30%,rgba(190,218,237,.68),transparent 48%),
+    radial-gradient(ellipse at 48% 90%,rgba(145,179,201,.40),transparent 60%),
+    linear-gradient(112deg,#476170 0%,#617e8e 55%,#7f9eaf 100%);
+  --starton-silver:linear-gradient(115deg,#e5edf2 0%,#f9fcfe 46%,#dce8f0 100%);
+  --text:#273640;
+  --text-dim:#52636f;
+  --text-muted:#627580;
+  --border:var(--starton-line);
+}
+html { color-scheme:light; }
+body { -webkit-font-smoothing:antialiased; }
+::selection { color:#fff; background:#476474; }
+:is(a,button,input,select,textarea):focus-visible {
+  outline:2px solid #547f98; outline-offset:4px;
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto !important; }
+  *,*::before,*::after { animation-duration:.01ms !important; animation-delay:0ms !important; transition-duration:.01ms !important; }
+  .reveal,.reveal-left,.reveal-right,.reveal-scale,.hero h1 .word,.hero-eyebrow,.hero-sub,.hero-actions,.stats-strip {
+    opacity:1 !important; transform:none !important;
+  }
+}
+
+body { color:var(--starton-ink); background:radial-gradient(ellipse 75% 420px at 85% 0%,#dce8f0,transparent),var(--starton-paper); }
+.page-header { background:var(--starton-silver); border-bottom-color:var(--starton-line); }
+.page-header :is(.logo,.page-logo) { color:var(--starton-ink); }
+.page-header :is(.logo,.page-logo) span { color:var(--starton-slate); }
+.page-header :is(.back-link,.page-back) { color:#526a79; }
+.opt.sel,.scl.sel,#aw-wizard .opt.selected,#aw-wizard .scale-opt.selected { background:var(--starton-silver); border-color:#69899e; }
+.opt:hover { background:#edf4f9; }
+.info-box,.section-item,.stat-card,.inter-box,.gate-profile,.price-box { border-color:var(--starton-line); }
+.info-box,.section-item,.stat-card { background:linear-gradient(120deg,#fff,#f0f5f8); }
+.gate-profile,.inter-box { background:var(--starton-silver); }
+.btn-main,#aw-wizard .btn-continue { background:var(--starton-sheen); color:#fff; }
+.btn-main:hover,#aw-wizard .btn-continue:hover { background:linear-gradient(110deg,#3b5668,#728fa4); }
+:is(input,textarea,select) { accent-color:var(--starton-slate); }
+
+</style>
 </head>
-<body>
+<body data-starton-theme="app" data-starton-page="analisi-mirage">
 <header class="page-header">
   <div class="logo">S T A R T<span> </span>O N</div>
-  <button onclick="generateCode()" style="padding:5px 14px;background:transparent;border:1px solid rgba(201,168,76,0.4);border-radius:999px;font-family:'Avenir Next',sans-serif;font-size:9px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:#c9a84c;cursor:pointer;">&#128190; Salva progresso</button>
+  <button onclick="generateCode()" style="padding:5px 14px;background:transparent;border:1px solid rgba(71,100,116,0.4);border-radius:999px;font-family:'Avenir Next',sans-serif;font-size:9px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:#476474;cursor:pointer;">&#128190; Salva progresso</button>
 </header>
 <main class="page-main">
   <div class="wiz-nav"><button id="wiz-back" class="hidden">← Indietro</button></div>
@@ -160,7 +209,7 @@ html,body{min-height:100%;background:#f8f6f2;font-family:'Helvetica Neue',Helvet
           <div class="field"><label>Comune</label><input type="text" id="f-comune" placeholder="es. Bari"></div>
           <div class="field"><label>Cratere sismico Centro Italia</label><select id="f-cratere"><option value="no">No</option><option value="si">Sì — comune nel cratere</option></select></div>
         </div>
-        <div class="field"><label>Investimento totale previsto (€)</label><input type="text" inputmode="numeric" autocomplete="off" id="f-investimento" data-num="eur" placeholder="es. 350000"><div class="num-hint" id="f-investimento-hint" style="font-size:11px;color:#a07820;margin-top:4px;min-height:14px;"></div><div class="q-note">Inserisci il costo totale reale per far partire o crescere il progetto.</div></div>
+        <div class="field"><label>Investimento totale previsto (€)</label><input type="text" inputmode="numeric" autocomplete="off" id="f-investimento" data-num="eur" placeholder="es. 350000"><div class="num-hint" id="f-investimento-hint" style="font-size:11px;color:#4d697b;margin-top:4px;min-height:14px;"></div><div class="q-note">Inserisci il costo totale reale per far partire o crescere il progetto.</div></div>
       </div>
     </div>
 
@@ -227,7 +276,7 @@ html,body{min-height:100%;background:#f8f6f2;font-family:'Helvetica Neue',Helvet
         <div class="field"><label>Fideiussione disponibile</label><select id="f-fideiussione"><option value="Non ancora valutata">Non ancora valutata</option><option value="Sì — disponibile">Sì — disponibile</option><option value="Da strutturare">Da strutturare con garanzie terze</option><option value="No — non disponibile">No — non disponibile</option></select><div class="q-note">Smart&Start richiede garanzia fideiussoria sul finanziamento agevolato.</div></div>
         <div class="field"><label>Fatturato attuale</label><select id="f-fatturato"><option value="Impresa non ancora costituita">Impresa non ancora costituita</option><option value="Zero — pre-revenue">Zero — pre-revenue</option><option value="Sotto 50k">Sotto €50.000</option><option value="50k–200k">€50.000 – €200.000</option><option value="200k–500k">€200.000 – €500.000</option><option value="Oltre 500k">Oltre €500.000</option></select></div>
         <div class="field-row">
-          <div class="field"><label>Capitale iniziale disponibile (€)</label><input type="text" inputmode="numeric" autocomplete="off" id="f-capitale" data-num="eur" placeholder="es. 60000"><div class="num-hint" id="f-capitale-hint" style="font-size:11px;color:#a07820;margin-top:4px;min-height:14px;"></div></div>
+          <div class="field"><label>Capitale iniziale disponibile (€)</label><input type="text" inputmode="numeric" autocomplete="off" id="f-capitale" data-num="eur" placeholder="es. 60000"><div class="num-hint" id="f-capitale-hint" style="font-size:11px;color:#4d697b;margin-top:4px;min-height:14px;"></div></div>
           <div class="field"><label>Co-investitori / business angel</label><select id="f-coinvestitori"><option value="No">No</option><option value="In trattativa">In trattativa</option><option value="Sì — confermati">Sì — confermati</option></select></div>
         </div>
       </div>
@@ -321,7 +370,7 @@ html,body{min-height:100%;background:#f8f6f2;font-family:'Helvetica Neue',Helvet
       <div class="field-group">
         <div class="field-row">
           <div class="field"><label>LOI / pilot / contratti (numero)</label><input type="text" inputmode="numeric" autocomplete="off" id="f-loi" data-num="int" data-max="100" maxlength="3" placeholder="es. 3"></div>
-          <div class="field"><label>Ricavi mensili attuali (€)</label><input type="text" inputmode="numeric" autocomplete="off" id="f-ricavi" data-num="eur" placeholder="es. 5000"><div class="num-hint" id="f-ricavi-hint" style="font-size:11px;color:#a07820;margin-top:4px;min-height:14px;"></div><div class="q-note">0 se pre-revenue</div></div>
+          <div class="field"><label>Ricavi mensili attuali (€)</label><input type="text" inputmode="numeric" autocomplete="off" id="f-ricavi" data-num="eur" placeholder="es. 5000"><div class="num-hint" id="f-ricavi-hint" style="font-size:11px;color:#4d697b;margin-top:4px;min-height:14px;"></div><div class="q-note">0 se pre-revenue</div></div>
         </div>
       </div>
     </div>
@@ -760,7 +809,7 @@ html,body{min-height:100%;background:#f8f6f2;font-family:'Helvetica Neue',Helvet
 
   function safe(v){return(v!==undefined&&v!==null&&v!=='')?String(v):'—';}
   function safeN(v){return(typeof v==='number'&&!isNaN(v))?v:0;}
-  function scoreColor(s){return safeN(s)>=75?'#0a7f2e':safeN(s)>=55?'#a07820':'#b00020';}
+  function scoreColor(s){return safeN(s)>=75?'#0a7f2e':safeN(s)>=55?'#4d697b':'#b00020';}
   function scoreLabel(s){return safeN(s)>=75?'Alta coerenza':safeN(s)>=55?'Coerenza media':'Coerenza debole';}
 
   async function generateReport(){
@@ -806,7 +855,7 @@ html,body{min-height:100%;background:#f8f6f2;font-family:'Helvetica Neue',Helvet
   }
 
   function multiAIPanel(data){
-    const gold='#c9a84c';const border='rgba(201,168,76,0.25)';const goldBg='#f0ece6';
+    const gold='#476474';const border='rgba(71,100,116,0.25)';const goldBg='#eaf1f5';
     const fd="font-family:'Avenir Next','Century Gothic',sans-serif";
     const fb="font-family:'Helvetica Neue',Arial,sans-serif";
     const br='border-radius:12px';
@@ -825,7 +874,7 @@ html,body{min-height:100%;background:#f8f6f2;font-family:'Helvetica Neue',Helvet
     const precogON = Math.round(aiScores.reduce((s,a)=>s+a.on,0)/aiScores.length);
     const precogSS = Math.round(aiScores.reduce((s,a)=>s+a.ss,0)/aiScores.length);
     const precogAvg = Math.round((precogON+precogSS)/2);
-    const precogColor = precogAvg>=70?'#0a7f2e':precogAvg>=50?'#a07820':'#b00020';
+    const precogColor = precogAvg>=70?'#0a7f2e':precogAvg>=50?'#4d697b':'#b00020';
 
     // Consenso decisione
     const decisions = aiScores.map(a=>a.decisione);
@@ -834,21 +883,21 @@ html,body{min-height:100%;background:#f8f6f2;font-family:'Helvetica Neue',Helvet
     const precogDecision = Object.entries(decisionCount).sort((a,b)=>b[1]-a[1])[0]?.[0]||'—';
 
     const aiCards = aiScores.map(a=>{
-      const col=a.avg>=70?'#0a7f2e':a.avg>=50?'#a07820':'#b00020';
+      const col=a.avg>=70?'#0a7f2e':a.avg>=50?'#4d697b':'#b00020';
       const logo = a.name.includes('Anthropic')?'◈':a.name.includes('OpenAI')?'▣':'◎';
       return `<div style="border:1px solid ${border};${br};padding:16px;background:#fff;text-align:center;">
         <div style="${fd};font-size:8px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:#aaa;margin-bottom:6px;">${a.name}</div>
         <div style="${fd};font-size:22px;font-weight:600;color:${col};margin-bottom:4px;">${a.avg}<span style="font-size:12px;color:#bbb">/100</span></div>
         <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:6px;">
-          <span style="${fd};font-size:8px;color:#aaa">ON: <b style="color:${a.on>=70?'#0a7f2e':a.on>=50?'#a07820':'#b00020'}">${a.on}</b></span>
-          <span style="${fd};font-size:8px;color:#aaa">S&S: <b style="color:${a.ss>=70?'#0a7f2e':a.ss>=50?'#a07820':'#b00020'}">${a.ss}</b></span>
+          <span style="${fd};font-size:8px;color:#aaa">ON: <b style="color:${a.on>=70?'#0a7f2e':a.on>=50?'#4d697b':'#b00020'}">${a.on}</b></span>
+          <span style="${fd};font-size:8px;color:#aaa">S&S: <b style="color:${a.ss>=70?'#0a7f2e':a.ss>=50?'#4d697b':'#b00020'}">${a.ss}</b></span>
         </div>
         <div style="${fd};font-size:8px;font-weight:500;border:1px solid ${border};border-radius:4px;padding:2px 8px;color:${gold};background:${goldBg};display:inline-block;">${a.decisione}</div>
       </div>`;
     }).join('');
 
     return `<div style="${fd};font-size:9px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:${gold};margin:20px 0 12px;display:flex;align-items:center;gap:8px;"><span style="display:block;width:16px;height:1px;background:${gold}"></span>Panel Multi-AI — Minority Report</div>
-    <div style="border:1px solid rgba(201,168,76,0.5);${br};padding:20px 24px;background:${goldBg};margin-bottom:10px;">
+    <div style="border:1px solid rgba(71,100,116,0.5);${br};padding:20px 24px;background:${goldBg};margin-bottom:10px;">
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
         <div>
           <div style="${fd};font-size:9px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#888;margin-bottom:4px;">Decisione per consenso — ${ais.length} AI</div>
@@ -868,7 +917,7 @@ html,body{min-height:100%;background:#f8f6f2;font-family:'Helvetica Neue',Helvet
     // ── PIANO PRE-CANDIDATURA ──
     function pianoCandidatura(scoreON, scoreSS){
       const scoreMedia = Math.round((scoreON+scoreSS)/2);
-      const gold='#c9a84c';const border='rgba(201,168,76,0.25)';const goldBg='#f0ece6';
+      const gold='#476474';const border='rgba(71,100,116,0.25)';const goldBg='#eaf1f5';
       const fd="font-family:'Avenir Next','Century Gothic',sans-serif";
       const fb="font-family:'Helvetica Neue',Arial,sans-serif";
       const br='border-radius:12px';
@@ -928,7 +977,7 @@ html,body{min-height:100%;background:#f8f6f2;font-family:'Helvetica Neue',Helvet
 
       const colori = {
         obbligatorio:{bg:'rgba(176,0,32,0.04)',brd:'rgba(176,0,32,0.25)',col:'#b00020',lbl:'OBBLIGATORIO'},
-        raccomandato:{bg:'rgba(160,120,32,0.04)',brd:'rgba(160,120,32,0.25)',col:'#a07820',lbl:'RACCOMANDATO'},
+        raccomandato:{bg:'rgba(77,105,123,0.04)',brd:'rgba(77,105,123,0.25)',col:'#4d697b',lbl:'RACCOMANDATO'},
         preferibile:{bg:'rgba(10,127,46,0.04)',brd:'rgba(10,127,46,0.2)',col:'#0a7f2e',lbl:'PREFERIBILE'}
       };
 
@@ -948,7 +997,7 @@ html,body{min-height:100%;background:#f8f6f2;font-family:'Helvetica Neue',Helvet
       }).join('');
 
       const banner = avvisoGiallo ?
-        '<div style="padding:12px 14px;background:rgba(160,120,32,0.08);border-radius:8px;border:1px solid rgba(160,120,32,0.25);'+fb+';font-size:12px;color:#a07820;line-height:1.6;margin-bottom:14px;">Il profilo attuale necessita di lavoro prima che la candidatura sia opportuna. Completa le azioni obbligatorie e raccomandate per portare il progetto a un livello sufficiente.</div>' : '';
+        '<div style="padding:12px 14px;background:rgba(77,105,123,0.08);border-radius:8px;border:1px solid rgba(77,105,123,0.25);'+fb+';font-size:12px;color:#4d697b;line-height:1.6;margin-bottom:14px;">Il profilo attuale necessita di lavoro prima che la candidatura sia opportuna. Completa le azioni obbligatorie e raccomandate per portare il progetto a un livello sufficiente.</div>' : '';
 
       // Calcola semaforo AdAstra
       const gate4ok = !anzianita.includes('Costituenda');
@@ -967,9 +1016,9 @@ html,body{min-height:100%;background:#f8f6f2;font-family:'Helvetica Neue',Helvet
       const gateCount = [gate4ok, gate7_deminimis, gate7_fideiussione, gate7_capitale, gate7_loi].filter(Boolean).length;
       const gateTotal = 5;
       const gateReady = gateCount === gateTotal && mirageAllows('passaggio_adastra');
-      const gateColor = gateReady ? '#0a7f2e' : gateCount >= 3 ? '#a07820' : '#b00020';
-      const gateBg = gateReady ? 'rgba(10,127,46,0.04)' : gateCount >= 3 ? 'rgba(160,120,32,0.04)' : 'rgba(176,0,32,0.04)';
-      const gateBorder = gateReady ? 'rgba(10,127,46,0.2)' : gateCount >= 3 ? 'rgba(160,120,32,0.25)' : 'rgba(176,0,32,0.25)';
+      const gateColor = gateReady ? '#0a7f2e' : gateCount >= 3 ? '#4d697b' : '#b00020';
+      const gateBg = gateReady ? 'rgba(10,127,46,0.04)' : gateCount >= 3 ? 'rgba(77,105,123,0.04)' : 'rgba(176,0,32,0.04)';
+      const gateBorder = gateReady ? 'rgba(10,127,46,0.2)' : gateCount >= 3 ? 'rgba(77,105,123,0.25)' : 'rgba(176,0,32,0.25)';
       const gateStatus = gateReady ? 'PRONTO PER ADASTRA' : gateCount >= 3 ? 'QUASI PRONTO' : 'NON ANCORA PRONTO';
 
       function gateRow(ok, label) {
@@ -1018,7 +1067,7 @@ html,body{min-height:100%;background:#f8f6f2;font-family:'Helvetica Neue',Helvet
         '<div style="'+fb+';font-size:12px;font-weight:300;color:#555;line-height:1.6;margin-bottom:12px;">Il dossier generato da Starton è pronto per essere caricato sul portale Invitalia. Generalo quando le azioni obbligatorie sono completate, poi presentalo tu stesso in autonomia.</div>'+
         '<div style="'+fb+';font-size:11px;color:#888;line-height:1.6;margin-bottom:12px;padding:10px 14px;background:#fff;border-radius:8px;border:1px solid rgba(0,0,0,0.06);">'+
         'Il dossier è gratuito. Generandolo accetti che Starton riceva una fee dell\'8% esclusivamente sul fondo perduto che Invitalia eroga — e solo se lo eroga. Se non vinci, non devi nulla oltre ai €29 già versati. '+
-        '<a href="/termini-success-fee" target="_blank" style="color:#c9a84c;text-decoration:none;text-decoration:underline;">Leggi i termini completi →</a>'+
+        '<a href="/termini-success-fee" target="_blank" style="color:#476474;text-decoration:none;text-decoration:underline;">Leggi i termini completi →</a>'+
         '</div>'+
         (mirageAllows('generazione_dossier') ?
         '<a href="#" onclick="acceptAndOpenDossier(event)" style="display:inline-block;padding:12px 24px;background:'+gold+';color:#fff;'+fd+';font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-radius:999px;">Genera il dossier →</a>' :
@@ -1031,7 +1080,7 @@ html,body{min-height:100%;background:#f8f6f2;font-family:'Helvetica Neue',Helvet
   // ── MIRAGE: testo per il cliente ──
   const MSTATE = {
     STABLE_OUTPUT:{t:'Valutazione solida',d:'I tre modelli indipendenti concordano e nessun criterio è sotto la soglia minima.',c:'#0a7f2e',bg:'rgba(10,127,46,0.05)',b:'rgba(10,127,46,0.25)'},
-    ANNOTATED_OUTPUT:{t:'Valutazione con avvertenze',d:'Il risultato è affidabile, con alcune avvertenze da leggere prima di procedere.',c:'#a07820',bg:'rgba(160,120,32,0.06)',b:'rgba(160,120,32,0.3)'},
+    ANNOTATED_OUTPUT:{t:'Valutazione con avvertenze',d:'Il risultato è affidabile, con alcune avvertenze da leggere prima di procedere.',c:'#4d697b',bg:'rgba(77,105,123,0.06)',b:'rgba(77,105,123,0.3)'},
     UNCERTAIN_STATE:{t:'Valutazione incerta su un criterio decisivo',d:'I modelli non concordano su un criterio che decide l\'ammissibilità. Finché il punto non è chiarito, dossier e candidatura restano sospesi.',c:'#b06000',bg:'rgba(176,96,0,0.06)',b:'rgba(176,96,0,0.3)'},
     QUARANTINED_OUTPUT:{t:'Analisi non rilasciabile',d:'Il controllo di integrità ha bloccato il risultato.',c:'#b00020',bg:'rgba(176,0,32,0.04)',b:'rgba(176,0,32,0.3)'}
   };
@@ -1062,7 +1111,7 @@ html,body{min-height:100%;background:#f8f6f2;font-family:'Helvetica Neue',Helvet
   }
   function miragePanel(m){
     if(!m||!m.gate) return '';
-    const gold='#c9a84c', border='rgba(201,168,76,0.25)';
+    const gold='#476474', border='rgba(71,100,116,0.25)';
     const fd="font-family:'Avenir Next','Century Gothic',sans-serif", fb="font-family:'Helvetica Neue',Arial,sans-serif";
     const NAME={claude:'Claude (Anthropic)',gpt:'GPT-4o (OpenAI)',grok:'Grok (xAI)'};
     let h='<div style="'+fd+';font-size:9px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:'+gold+';margin:20px 0 12px;display:flex;align-items:center;gap:8px;"><span style="display:block;width:16px;height:1px;background:'+gold+'"></span>Verifica multi-modello MIRAGE</div>';
@@ -1090,7 +1139,7 @@ html,body{min-height:100%;background:#f8f6f2;font-family:'Helvetica Neue',Helvet
     $('wiz-loading').style.display='none';
     document.querySelector('.page-main')?.classList.add('report-wide');
     const rep=$('wiz-report');
-    const gold='#c9a84c';const goldBg='#f0ece6';const border='rgba(201,168,76,0.25)';
+    const gold='#476474';const goldBg='#eaf1f5';const border='rgba(71,100,116,0.25)';
     const fd="font-family:'Avenir Next','Century Gothic',sans-serif";
     const fb="font-family:'Helvetica Neue',Arial,sans-serif";
     const br='border-radius:12px';
@@ -1129,7 +1178,7 @@ html,body{min-height:100%;background:#f8f6f2;font-family:'Helvetica Neue',Helvet
       const large=sweep*(val/100)>Math.PI?1:0;
       return `<svg width="180" height="110" viewBox="0 0 180 110">
         <!-- sfondo grigio -->
-        <path d="M${sx},${sy} A${r},${r} 0 0,1 ${ex},${ey}" fill="none" stroke="rgba(201,168,76,0.12)" stroke-width="11" stroke-linecap="round"/>
+        <path d="M${sx},${sy} A${r},${r} 0 0,1 ${ex},${ey}" fill="none" stroke="rgba(71,100,116,0.12)" stroke-width="11" stroke-linecap="round"/>
         <!-- arco colorato -->
         <path d="M${sx},${sy} A${r},${r} 0 ${large},0 ${ax},${ay}" fill="none" stroke="${color}" stroke-width="11" stroke-linecap="round"/>
         <!-- valore -->
@@ -1143,29 +1192,29 @@ html,body{min-height:100%;background:#f8f6f2;font-family:'Helvetica Neue',Helvet
       const axes=[{l:'Requisiti',k:'requisiti'},{l:'Innovazione',k:'innovazione'},{l:'Mercato',k:'mercato'},{l:'Team',k:'team'},{l:'Numeri',k:'numeri'},{l:'Impatti',k:'impatti'}];
       const cx=175,cy=165,r=105,N=axes.length;
       let grid='';
-      for(let g=1;g<=5;g++){let d='';for(let i=0;i<N;i++){const a=(2*Math.PI/N)*i-Math.PI/2;const rr=r*(g/5);d+=(i===0?'M':'L')+(cx+rr*Math.cos(a)).toFixed(1)+','+(cy+rr*Math.sin(a)).toFixed(1);}grid+=`<path d="${d}Z" fill="none" stroke="rgba(201,168,76,0.12)" stroke-width="1"/>`;} 
-      let spokes='';axes.forEach((_,i)=>{const a=(2*Math.PI/N)*i-Math.PI/2;spokes+=`<line x1="${cx}" y1="${cy}" x2="${(cx+r*Math.cos(a)).toFixed(1)}" y2="${(cy+r*Math.sin(a)).toFixed(1)}" stroke="rgba(201,168,76,0.18)" stroke-width="1"/>`;});
+      for(let g=1;g<=5;g++){let d='';for(let i=0;i<N;i++){const a=(2*Math.PI/N)*i-Math.PI/2;const rr=r*(g/5);d+=(i===0?'M':'L')+(cx+rr*Math.cos(a)).toFixed(1)+','+(cy+rr*Math.sin(a)).toFixed(1);}grid+=`<path d="${d}Z" fill="none" stroke="rgba(71,100,116,0.12)" stroke-width="1"/>`;} 
+      let spokes='';axes.forEach((_,i)=>{const a=(2*Math.PI/N)*i-Math.PI/2;spokes+=`<line x1="${cx}" y1="${cy}" x2="${(cx+r*Math.cos(a)).toFixed(1)}" y2="${(cy+r*Math.sin(a)).toFixed(1)}" stroke="rgba(71,100,116,0.18)" stroke-width="1"/>`;});
       let pts='';axes.forEach(({k},i)=>{const v=vals[k]||0;const a=(2*Math.PI/N)*i-Math.PI/2;pts+=(i===0?'M':'L')+(cx+r*v*Math.cos(a)).toFixed(1)+','+(cy+r*v*Math.sin(a)).toFixed(1);});
       let dots='';axes.forEach(({k},i)=>{const v=vals[k]||0;const a=(2*Math.PI/N)*i-Math.PI/2;dots+=`<circle cx="${(cx+r*v*Math.cos(a)).toFixed(1)}" cy="${(cy+r*v*Math.sin(a)).toFixed(1)}" r="4" fill="${gold}"/>`;});
-      let labels='';axes.forEach(({l,k},i)=>{const a=(2*Math.PI/N)*i-Math.PI/2;const v=vals[k]||0;const lx=cx+(r+30)*Math.cos(a),ly=cy+(r+30)*Math.sin(a);const anchor=Math.cos(a)>0.15?'start':Math.cos(a)<-0.15?'end':'middle';const score=Math.round(v*100);labels+=`<text x="${lx.toFixed(1)}" y="${(ly-4).toFixed(1)}" text-anchor="${anchor}" font-size="9" font-weight="500" fill="#c9a84c" font-family="Avenir Next,sans-serif" letter-spacing="0.08em">${l.toUpperCase()}</text><text x="${lx.toFixed(1)}" y="${(ly+10).toFixed(1)}" text-anchor="${anchor}" font-size="12" font-weight="600" fill="#111" font-family="Avenir Next,sans-serif">${score}</text>`;});
-      return `<svg width="350" height="330" viewBox="0 0 350 330">${grid}${spokes}<path d="${pts}Z" fill="rgba(201,168,76,0.15)" stroke="#c9a84c" stroke-width="2.5"/>${dots}${labels}</svg>`;
+      let labels='';axes.forEach(({l,k},i)=>{const a=(2*Math.PI/N)*i-Math.PI/2;const v=vals[k]||0;const lx=cx+(r+30)*Math.cos(a),ly=cy+(r+30)*Math.sin(a);const anchor=Math.cos(a)>0.15?'start':Math.cos(a)<-0.15?'end':'middle';const score=Math.round(v*100);labels+=`<text x="${lx.toFixed(1)}" y="${(ly-4).toFixed(1)}" text-anchor="${anchor}" font-size="9" font-weight="500" fill="#476474" font-family="Avenir Next,sans-serif" letter-spacing="0.08em">${l.toUpperCase()}</text><text x="${lx.toFixed(1)}" y="${(ly+10).toFixed(1)}" text-anchor="${anchor}" font-size="12" font-weight="600" fill="#111" font-family="Avenir Next,sans-serif">${score}</text>`;});
+      return `<svg width="350" height="330" viewBox="0 0 350 330">${grid}${spokes}<path d="${pts}Z" fill="rgba(71,100,116,0.15)" stroke="#476474" stroke-width="2.5"/>${dots}${labels}</svg>`;
     }
 
     // ── BAR CHART ──
     function barChart(items){
       return items.map(({label,on:o,ss:s})=>{
-        const oc=o>=75?'#0a7f2e':o>=55?'#a07820':'#b00020';
-        const sc=s>=75?'#0a7f2e':s>=55?'#a07820':'#b00020';
+        const oc=o>=75?'#0a7f2e':o>=55?'#4d697b':'#b00020';
+        const sc=s>=75?'#0a7f2e':s>=55?'#4d697b':'#b00020';
         return `<div style="margin-bottom:12px;">
           <div style="${fd};font-size:9px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#666;margin-bottom:5px;">${label}</div>
           <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;">
             <span style="${fd};font-size:9px;color:#aaa;width:20px;text-align:right;flex-shrink:0">ON</span>
-            <div style="flex:1;height:7px;background:rgba(201,168,76,0.1);border-radius:999px;overflow:hidden;"><div style="height:100%;width:${o}%;background:${oc};border-radius:999px;"></div></div>
+            <div style="flex:1;height:7px;background:rgba(71,100,116,0.1);border-radius:999px;overflow:hidden;"><div style="height:100%;width:${o}%;background:${oc};border-radius:999px;"></div></div>
             <span style="${fd};font-size:11px;font-weight:600;color:${oc};width:28px">${o}</span>
           </div>
           <div style="display:flex;align-items:center;gap:6px;">
             <span style="${fd};font-size:9px;color:#aaa;width:20px;text-align:right;flex-shrink:0">S&S</span>
-            <div style="flex:1;height:7px;background:rgba(201,168,76,0.1);border-radius:999px;overflow:hidden;"><div style="height:100%;width:${s}%;background:${sc};border-radius:999px;"></div></div>
+            <div style="flex:1;height:7px;background:rgba(71,100,116,0.1);border-radius:999px;overflow:hidden;"><div style="height:100%;width:${s}%;background:${sc};border-radius:999px;"></div></div>
             <span style="${fd};font-size:11px;font-weight:600;color:${sc};width:28px">${s}</span>
           </div>
         </div>`;
@@ -1176,13 +1225,13 @@ html,body{min-height:100%;background:#f8f6f2;font-family:'Helvetica Neue',Helvet
     function barChartSingle(items, banda){
       return items.map(({label,on:o,ss:s})=>{
         const val = banda==='ON' ? o : s;
-        const c = val>=75?'#0a7f2e':val>=55?'#a07820':'#b00020';
+        const c = val>=75?'#0a7f2e':val>=55?'#4d697b':'#b00020';
         return `<div style="margin-bottom:10px;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
             <span style="${fd};font-size:9px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#666;">${label}</span>
             <span style="${fd};font-size:11px;font-weight:600;color:${c};">${val}</span>
           </div>
-          <div style="height:7px;background:rgba(201,168,76,0.1);border-radius:999px;overflow:hidden;"><div style="height:100%;width:${val}%;background:${c};border-radius:999px;"></div></div>
+          <div style="height:7px;background:rgba(71,100,116,0.1);border-radius:999px;overflow:hidden;"><div style="height:100%;width:${val}%;background:${c};border-radius:999px;"></div></div>
         </div>`;
       }).join('');
     }
@@ -1190,7 +1239,7 @@ html,body{min-height:100%;background:#f8f6f2;font-family:'Helvetica Neue',Helvet
     // ── INTENSITY BAR ──
     function intensityBar(on,ss){
       const intensity=Math.round(100-((on+ss)/2));
-      const col=intensity<=30?'#0a7f2e':intensity<=60?'#a07820':'#b00020';
+      const col=intensity<=30?'#0a7f2e':intensity<=60?'#4d697b':'#b00020';
       const label=intensity<=30?'Leggero':intensity<=60?'Medio':'Forte';
       const note=intensity<=30?'Progetto ben strutturato — il lavoro si concentra sulla qualità del dossier e la scelta della misura.':intensity<=60?'Serve riallineamento mirato su uno o più assi critici prima della candidatura.':'Serve una ricostruzione sostanziale del progetto prima di procedere.';
       return `<div style="border:1px solid ${border};${br};padding:20px;background:#fff;margin-bottom:12px;">
@@ -1199,7 +1248,7 @@ html,body{min-height:100%;background:#f8f6f2;font-family:'Helvetica Neue',Helvet
           <span style="${fb};font-size:12px;font-weight:300;color:#555">Lavoro necessario prima della candidatura</span>
           <span style="${fd};font-size:11px;font-weight:600;color:${col};border:1px solid rgba(0,0,0,0.08);border-radius:6px;padding:2px 10px;background:#fff;">${label} \u00b7 ${intensity}/100</span>
         </div>
-        <div style="height:10px;background:rgba(201,168,76,0.1);border-radius:999px;overflow:hidden;margin-bottom:6px;">
+        <div style="height:10px;background:rgba(71,100,116,0.1);border-radius:999px;overflow:hidden;margin-bottom:6px;">
           <div style="height:100%;width:${intensity}%;background:linear-gradient(90deg,#0a7f2e,${col});border-radius:999px;"></div>
         </div>
         <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
@@ -1295,14 +1344,14 @@ html,body{min-height:100%;background:#f8f6f2;font-family:'Helvetica Neue',Helvet
           sub:noteVerifica,
           weeks:settVerifica,
           done:false,
-          color:'rgba(201,168,76,0.4)'
+          color:'rgba(71,100,116,0.4)'
         },
         trl.includes('TRL 3')||trl.includes('TRL 4')||trl.includes('TRL 5') ? {
           label:'Sviluppo prodotto',
           sub:trlNote||'Completamento TRL minimo',
           weeks:settTRL,
           done:false,
-          color:'rgba(201,168,76,0.3)',
+          color:'rgba(71,100,116,0.3)',
           alert:true
         } : null,
         {
@@ -1310,14 +1359,14 @@ html,body{min-height:100%;background:#f8f6f2;font-family:'Helvetica Neue',Helvet
           sub:noteDossier||'Documentazione e piano finanziario',
           weeks:settDossier,
           done:false,
-          color:'rgba(201,168,76,0.3)'
+          color:'rgba(71,100,116,0.3)'
         },
         {
           label:'Pre-istruttoria',
           sub:'Simulazione valutazione interna',
           weeks:settPreIstr,
           done:false,
-          color:'rgba(201,168,76,0.3)'
+          color:'rgba(71,100,116,0.3)'
         },
         {
           label:'Candidatura',
@@ -1330,12 +1379,12 @@ html,body{min-height:100%;background:#f8f6f2;font-family:'Helvetica Neue',Helvet
       ].filter(Boolean);
 
       const items=steps.map((s,i)=>{
-        const dotBg=s.done?gold:s.final?(score>=65?'rgba(10,127,46,0.15)':'rgba(176,0,32,0.1)'):'rgba(201,168,76,0.08)';
-        const dotBorder=s.done?gold:s.final?(score>=65?'rgba(10,127,46,0.5)':'rgba(176,0,32,0.4)'):'rgba(201,168,76,0.3)';
+        const dotBg=s.done?gold:s.final?(score>=65?'rgba(10,127,46,0.15)':'rgba(176,0,32,0.1)'):'rgba(71,100,116,0.08)';
+        const dotBorder=s.done?gold:s.final?(score>=65?'rgba(10,127,46,0.5)':'rgba(176,0,32,0.4)'):'rgba(71,100,116,0.3)';
         const textColor=s.done?'#111':s.final?(score>=65?'#0a7f2e':'#b00020'):'#555';
-        const weeksBadge=s.weeks?`<div style="${fd};font-size:9px;color:${gold};background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.2);border-radius:4px;padding:1px 6px;margin-top:4px;">${s.weeks} sett.</div>`:'';
+        const weeksBadge=s.weeks?`<div style="${fd};font-size:9px;color:${gold};background:rgba(71,100,116,0.1);border:1px solid rgba(71,100,116,0.2);border-radius:4px;padding:1px 6px;margin-top:4px;">${s.weeks} sett.</div>`:'';
         return `<div style="display:flex;flex-direction:column;align-items:center;flex:1;position:relative;padding:0 3px;">
-          ${i>0?`<div style="position:absolute;top:11px;right:50%;width:100%;height:1px;background:rgba(201,168,76,0.2);z-index:0;"></div>`:''}
+          ${i>0?`<div style="position:absolute;top:11px;right:50%;width:100%;height:1px;background:rgba(71,100,116,0.2);z-index:0;"></div>`:''}
           <div style="width:24px;height:24px;border-radius:50%;background:${dotBg};border:2px solid ${dotBorder};z-index:1;display:flex;align-items:center;justify-content:center;margin-bottom:6px;flex-shrink:0;">
             ${s.done?`<span style="font-size:9px;color:#fff;font-weight:700">\u2713</span>`:`<span style="font-size:8px;color:${dotBorder};font-weight:600">${i+1}</span>`}
           </div>
@@ -1346,7 +1395,7 @@ html,body{min-height:100%;background:#f8f6f2;font-family:'Helvetica Neue',Helvet
       }).join('');
 
       // Sommario orizzonte
-      const horizzonteColor=totMesi<=3?'#0a7f2e':totMesi<=6?'#a07820':'#b00020';
+      const horizzonteColor=totMesi<=3?'#0a7f2e':totMesi<=6?'#4d697b':'#b00020';
 
       return `<div style="border:1px solid ${border};${br};padding:20px 16px;background:#fff;margin-bottom:12px;">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
@@ -1354,7 +1403,7 @@ html,body{min-height:100%;background:#f8f6f2;font-family:'Helvetica Neue',Helvet
           <div style="${fd};font-size:11px;font-weight:600;color:${horizzonteColor};border:1px solid rgba(0,0,0,0.08);border-radius:6px;padding:3px 10px;background:rgba(0,0,0,0.02);">Orizzonte: ~${totMesi} mesi</div>
         </div>
         <div style="display:flex;align-items:flex-start;position:relative;">${items}</div>
-        ${trlNote||deminimisNote||fidNote?`<div style="margin-top:14px;padding:10px 14px;background:rgba(201,168,76,0.05);border-radius:8px;border:1px solid rgba(201,168,76,0.15);${fb};font-size:11px;font-weight:300;color:#666;line-height:1.6;">
+        ${trlNote||deminimisNote||fidNote?`<div style="margin-top:14px;padding:10px 14px;background:rgba(71,100,116,0.05);border-radius:8px;border:1px solid rgba(71,100,116,0.15);${fb};font-size:11px;font-weight:300;color:#666;line-height:1.6;">
           <span style="${fd};font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:${gold};">Elementi che allungano i tempi</span><br>
           ${[trlNote,deminimisNote,fidNote,docsNote].filter(Boolean).map(n=>`\u00b7 ${n}`).join('  ')}
         </div>`:''}
@@ -1366,12 +1415,12 @@ html,body{min-height:100%;background:#f8f6f2;font-family:'Helvetica Neue',Helvet
       const flatten=arr=>arr.flatMap(x=>typeof x==='string'&&x.includes(',')&&x.length>150?x.split(',').map(s=>s.trim()):x);
       const items=[...new Set(flatten(results.flatMap(r=>[...(r.redFlags||[]),(r.critiche||[])])).filter(x=>typeof x==='string'&&x.trim().length>10&&x.length<200))].slice(0,6);
       if(!items.length)return '<p style="font-size:13px;color:#888;font-weight:300">Nessuna criticit\u00e0 dominante identificata.</p>';
-      const cols=['#b00020','#b00020','#a07820','#a07820','#0a7f2e','#0a7f2e'];
+      const cols=['#b00020','#b00020','#4d697b','#4d697b','#0a7f2e','#0a7f2e'];
       const labels=['Critica','Critica','Attenzione','Attenzione','Monitorare','Monitorare'];
-      const bgs=['rgba(176,0,32,0.04)','rgba(176,0,32,0.04)','rgba(160,120,32,0.04)','rgba(160,120,32,0.04)','rgba(10,127,46,0.04)','rgba(10,127,46,0.04)'];
+      const bgs=['rgba(176,0,32,0.04)','rgba(176,0,32,0.04)','rgba(77,105,123,0.04)','rgba(77,105,123,0.04)','rgba(10,127,46,0.04)','rgba(10,127,46,0.04)'];
       return `<div style="display:flex;flex-direction:column;gap:8px;">`+
-        items.map((c,i)=>`<div style="display:flex;align-items:flex-start;gap:12px;padding:10px 14px;border-left:3px solid ${cols[i]||'#a07820'};border-radius:0 8px 8px 0;background:${bgs[i]||bgs[4]};">
-          <span style="${fd};font-size:8px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:${cols[i]||'#a07820'};flex-shrink:0;padding-top:2px;min-width:60px;">${labels[i]||'Monitorare'}</span>
+        items.map((c,i)=>`<div style="display:flex;align-items:flex-start;gap:12px;padding:10px 14px;border-left:3px solid ${cols[i]||'#4d697b'};border-radius:0 8px 8px 0;background:${bgs[i]||bgs[4]};">
+          <span style="${fd};font-size:8px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:${cols[i]||'#4d697b'};flex-shrink:0;padding-top:2px;min-width:60px;">${labels[i]||'Monitorare'}</span>
           <span style="${fb};font-size:13px;font-weight:300;color:#333;line-height:1.5">${c}</span>
         </div>`).join('')+
       '</div>';
@@ -1396,7 +1445,7 @@ html,body{min-height:100%;background:#f8f6f2;font-family:'Helvetica Neue',Helvet
       ss:Math.min(100,Math.max(0,Math.round(c.val*(ss/Math.max(1,(on+ss)/2)))))
     }));
 
-    const overallColor=overall>=70?'#0a7f2e':overall>=50?'#a07820':'#b00020';
+    const overallColor=overall>=70?'#0a7f2e':overall>=50?'#4d697b':'#b00020';
 
     // ── AGENT CARDS ──
     const cards=results.map((r,i)=>{
@@ -1442,7 +1491,7 @@ html,body{min-height:100%;background:#f8f6f2;font-family:'Helvetica Neue',Helvet
       </div>`+
 
       // ══════════ BLOCCO ON ══════════
-      `<div style="border:1.5px solid rgba(201,168,76,0.45);${br};padding:20px;background:${goldBg};margin-bottom:12px;">
+      `<div style="border:1.5px solid rgba(71,100,116,0.45);${br};padding:20px;background:${goldBg};margin-bottom:12px;">
         <div style="${fd};font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:${gold};margin-bottom:4px;">Valutazione ON</div>
         <div style="${fb};font-size:11px;font-weight:300;color:#888;line-height:1.5;margin-bottom:16px;">Oltre Nuove Imprese a Tasso Zero \u2014 imprese giovanili/femminili, soglia ammissibilit\u00e0 26/50</div>
         <div style="display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;">
@@ -1458,7 +1507,7 @@ html,body{min-height:100%;background:#f8f6f2;font-family:'Helvetica Neue',Helvet
       </div>`+
 
       // ══════════ BLOCCO SMART&START ══════════
-      `<div style="border:1.5px solid rgba(201,168,76,0.45);${br};padding:20px;background:${goldBg};margin-bottom:12px;">
+      `<div style="border:1.5px solid rgba(71,100,116,0.45);${br};padding:20px;background:${goldBg};margin-bottom:12px;">
         <div style="${fd};font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:${gold};margin-bottom:4px;">Valutazione Smart&amp;Start</div>
         <div style="${fb};font-size:11px;font-weight:300;color:#888;line-height:1.5;margin-bottom:16px;">Startup innovative \u2014 premialit\u00e0 Sud 30% fondo perduto, requisito startup innovativa obbligatorio</div>
         <div style="display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;">
@@ -1477,9 +1526,9 @@ html,body{min-height:100%;background:#f8f6f2;font-family:'Helvetica Neue',Helvet
       D+'Profilo del progetto per dimensione</div>'+
       `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;">`+
       catScores.map(c=>{
-        const col=c.val>=70?'#0a7f2e':c.val>=50?'#a07820':'#b00020';
-        const bg=c.val>=70?'rgba(10,127,46,0.05)':c.val>=50?'rgba(160,120,32,0.05)':'rgba(176,0,32,0.05)';
-        const brd=c.val>=70?'rgba(10,127,46,0.2)':c.val>=50?'rgba(160,120,32,0.2)':'rgba(176,0,32,0.2)';
+        const col=c.val>=70?'#0a7f2e':c.val>=50?'#4d697b':'#b00020';
+        const bg=c.val>=70?'rgba(10,127,46,0.05)':c.val>=50?'rgba(77,105,123,0.05)':'rgba(176,0,32,0.05)';
+        const brd=c.val>=70?'rgba(10,127,46,0.2)':c.val>=50?'rgba(77,105,123,0.2)':'rgba(176,0,32,0.2)';
         return `<div style="border:1px solid ${brd};${br};padding:14px;background:${bg};text-align:center;">
           <div style="${fd};font-size:8px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#888;margin-bottom:6px;">${c.label}</div>
           <div style="${fd};font-size:24px;font-weight:600;color:${col};line-height:1">${c.val}</div>
@@ -1501,7 +1550,7 @@ html,body{min-height:100%;background:#f8f6f2;font-family:'Helvetica Neue',Helvet
 
       // SINTESI
       D+'Sintesi del panel \u2014 Decisione finale</div>'+
-      `<div style="border:1px solid rgba(201,168,76,0.4);${br};padding:22px 26px;background:${goldBg};margin-bottom:12px;">${sb}</div>`+
+      `<div style="border:1px solid rgba(71,100,116,0.4);${br};padding:22px 26px;background:${goldBg};margin-bottom:12px;">${sb}</div>`+
 
       // RISK MAP
       D+'Mappa delle criticit\u00e0</div>'+
@@ -1560,13 +1609,13 @@ html,body{min-height:100%;background:#f8f6f2;font-family:'Helvetica Neue',Helvet
       overlay.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:9999;display:flex;align-items:center;justify-content:center;';
       const box = document.createElement('div');
       box.style.cssText = 'background:#fff;border-radius:16px;padding:32px;max-width:420px;width:90%;font-family:Helvetica Neue,Arial,sans-serif;text-align:center;';
-      box.innerHTML = '<div style="font-family:Avenir Next,Century Gothic,sans-serif;font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#c9a84c;margin-bottom:12px;">Codice di ripristino</div>' +
-        '<div style="font-size:22px;font-weight:600;letter-spacing:.15em;color:#111;background:#f8f4ec;border:1px solid rgba(201,168,76,0.3);border-radius:8px;padding:14px;margin-bottom:14px;">' + code + '</div>' +
+      box.innerHTML = '<div style="font-family:Avenir Next,Century Gothic,sans-serif;font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#476474;margin-bottom:12px;">Codice di ripristino</div>' +
+        '<div style="font-size:22px;font-weight:600;letter-spacing:.15em;color:#111;background:#edf3f7;border:1px solid rgba(71,100,116,0.3);border-radius:8px;padding:14px;margin-bottom:14px;">' + code + '</div>' +
         '<div style="font-size:12px;font-weight:300;color:#666;line-height:1.6;margin-bottom:20px;">Copia questo codice e conservalo. Potrai usarlo per riprendere la compilazione da qualsiasi dispositivo.</div>';
       const btnCopy = document.createElement('button');
       btnCopy.textContent = 'Copia codice';
       btnCopy.setAttribute('data-code', code);
-      btnCopy.style.cssText = 'padding:10px 24px;background:#c9a84c;color:#fff;border:none;border-radius:999px;font-family:Avenir Next,sans-serif;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;margin-right:8px;';
+      btnCopy.style.cssText = 'padding:10px 24px;background:#476474;color:#fff;border:none;border-radius:999px;font-family:Avenir Next,sans-serif;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;margin-right:8px;';
       btnCopy.onclick = function(){ copyCode(this); };
       const btnClose = document.createElement('button');
       btnClose.textContent = 'Chiudi';
@@ -1625,7 +1674,7 @@ html,body{min-height:100%;background:#f8f6f2;font-family:'Helvetica Neue',Helvet
     const box = document.createElement('div');
     box.style.cssText = 'background:#fff;border-radius:16px;padding:32px;max-width:420px;width:90%;font-family:Helvetica Neue,Arial,sans-serif;';
     box.innerHTML =
-      '<div style="font-family:Avenir Next,Century Gothic,sans-serif;font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#c9a84c;margin-bottom:12px;">Compilazione salvata</div>' +
+      '<div style="font-family:Avenir Next,Century Gothic,sans-serif;font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#476474;margin-bottom:12px;">Compilazione salvata</div>' +
       '<div style="font-size:14px;font-weight:600;color:#111;margin-bottom:8px;">Vuoi riprendere da dove avevi lasciato?</div>' +
       '<div style="font-size:12px;font-weight:300;color:#666;line-height:1.6;margin-bottom:20px;">Abbiamo trovato una compilazione precedente salvata su questo dispositivo.</div>' +
       '<div id="restore-btns" style="display:flex;gap:10px;margin-bottom:16px;"></div>' +
@@ -1637,7 +1686,7 @@ html,body{min-height:100%;background:#f8f6f2;font-family:'Helvetica Neue',Helvet
 
     const btnResume = document.createElement('button');
     btnResume.textContent = 'Riprendi';
-    btnResume.style.cssText = 'flex:1;padding:11px;background:#c9a84c;color:#fff;border:none;border-radius:999px;font-family:Avenir Next,sans-serif;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;';
+    btnResume.style.cssText = 'flex:1;padding:11px;background:#476474;color:#fff;border:none;border-radius:999px;font-family:Avenir Next,sans-serif;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;';
     btnResume.onclick = function(){ restoreFromStorage(); overlay.remove(); };
 
     const btnRestart = document.createElement('button');
@@ -1786,3 +1835,4 @@ html,body{min-height:100%;background:#f8f6f2;font-family:'Helvetica Neue',Helvet
 </script>
 </body>
 </html>
+

@@ -5,22 +5,68 @@
 <title>START ON — Test Suite</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:monospace;background:#0d0d0d;color:#ddd;padding:24px;font-size:13px;line-height:1.5}
-h1{color:#c9a84c;letter-spacing:.2em;font-size:13px;margin-bottom:4px}
-p{color:#555;font-size:11px;margin-bottom:16px}
+body{font-family:monospace;background:#142733;color:#ddd;padding:24px;font-size:13px;line-height:1.5}
+h1{color:#bed6e6;letter-spacing:.2em;font-size:13px;margin-bottom:4px}
+p{color:#adc2d0;font-size:11px;margin-bottom:16px}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-button{padding:8px 18px;background:#c9a84c;color:#111;border:none;border-radius:6px;cursor:pointer;font-family:monospace;font-weight:bold;font-size:12px}
-button.sec{background:#222;color:#c9a84c;border:1px solid #c9a84c}
-.test{margin:4px 0;padding:8px 12px;border-radius:6px;background:#161616}
+button{padding:8px 18px;background:#bed6e6;color:#20323e;border:none;border-radius:6px;cursor:pointer;font-family:monospace;font-weight:bold;font-size:12px}
+button.sec{background:#385363;color:#bed6e6;border:1px solid #bed6e6}
+.test{margin:4px 0;padding:8px 12px;border-radius:6px;background:#203746}
 .ok{border-left:3px solid #2e7d32;color:#81c784}
 .fail{border-left:3px solid #c62828;color:#ef9a9a}
-.pending{border-left:3px solid #c9a84c;color:#c9a84c}
-.info{border-left:3px solid #444;color:#666}
-.log{margin-top:4px;font-size:10px;color:#555;white-space:pre-wrap;max-height:120px;overflow-y:auto}
-.section{margin:16px 0 6px;color:#c9a84c;font-size:11px;letter-spacing:.15em;text-transform:uppercase;border-bottom:1px solid #222;padding-bottom:4px}
+.pending{border-left:3px solid #bed6e6;color:#bed6e6}
+.info{border-left:3px solid #91adbf;color:#adc2d0}
+.log{margin-top:4px;font-size:10px;color:#adc2d0;white-space:pre-wrap;max-height:120px;overflow-y:auto}
+.section{margin:16px 0 6px;color:#bed6e6;font-size:11px;letter-spacing:.15em;text-transform:uppercase;border-bottom:1px solid #385363;padding-bottom:4px}
+</style>
+<meta name="theme-color" content="#718e9f">
+<style id="starton-palette">
+
+/* STARTON — silver / slate / ice. Inline so closed routes need no asset bypass. */
+:root {
+  --starton-ink:#273640;
+  --starton-slate:#476474;
+  --starton-ice:#d5e9f6;
+  --starton-paper:#f5f8fa;
+  --starton-line:rgba(51,78,95,.18);
+  --starton-sheen:
+    radial-gradient(ellipse at 86% 30%,rgba(190,218,237,.68),transparent 48%),
+    radial-gradient(ellipse at 48% 90%,rgba(145,179,201,.40),transparent 60%),
+    linear-gradient(112deg,#476170 0%,#617e8e 55%,#7f9eaf 100%);
+  --starton-silver:linear-gradient(115deg,#e5edf2 0%,#f9fcfe 46%,#dce8f0 100%);
+  --text:#273640;
+  --text-dim:#52636f;
+  --text-muted:#627580;
+  --border:var(--starton-line);
+}
+html { color-scheme:light; }
+body { -webkit-font-smoothing:antialiased; }
+::selection { color:#fff; background:#476474; }
+:is(a,button,input,select,textarea):focus-visible {
+  outline:2px solid #547f98; outline-offset:4px;
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto !important; }
+  *,*::before,*::after { animation-duration:.01ms !important; animation-delay:0ms !important; transition-duration:.01ms !important; }
+  .reveal,.reveal-left,.reveal-right,.reveal-scale,.hero h1 .word,.hero-eyebrow,.hero-sub,.hero-actions,.stats-strip {
+    opacity:1 !important; transform:none !important;
+  }
+}
+
+html { color-scheme:dark; }
+body { background:radial-gradient(ellipse at top right,#355267,transparent 65%),#142733; color:#e7f1f8; }
+h1,.section,.gold,.pending { color:#bed6e6; }
+button { background:#bed6e6; color:#20323e; }
+button.sec { background:#203746; color:#bed6e6; border-color:#7c9aaf; }
+.box,.test { background:#203746; }
+.dim,.log,p.sub { color:#adc2d0; }
+th { color:#adc2d0; }
+td.l { color:#e2edf5; }
+@media(max-width:600px) { body { padding:20px 16px; } table { display:block; overflow-x:auto; } }
+
 </style>
 </head>
-<body>
+<body data-starton-theme="diagnostics" data-starton-page="test">
 <h1>S T A R T  O N — TEST SUITE</h1>
 <p>Apri su: adastra-backend-sigma.vercel.app/test.html</p>
 <div class="btns">
@@ -261,3 +307,4 @@ async function runAll(){
 </script>
 </body>
 </html>
+

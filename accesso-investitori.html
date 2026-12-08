@@ -7,14 +7,14 @@
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    --cream: #f0ece3;
-    --gold: #c9a84c;
-    --gold-border: rgba(201,168,76,0.25);
-    --gold-dim: rgba(201,168,76,0.08);
-    --text: #1a1a1a;
-    --text-dim: rgba(26,26,26,0.5);
-    --text-muted: rgba(26,26,26,0.3);
-    --border: rgba(26,26,26,0.1);
+    --cream: #f5f8fa;
+    --gold: #476474;
+    --gold-border: rgba(71,100,116,0.25);
+    --gold-dim: rgba(71,100,116,0.08);
+    --text: #273640;
+    --text-dim: rgba(39,54,64,0.5);
+    --text-muted: rgba(39,54,64,0.3);
+    --border: rgba(39,54,64,0.1);
     --fv: 'Verdana', Geneva, sans-serif;
     --fb: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   }
@@ -111,7 +111,7 @@
     cursor: pointer;
     transition: background 0.2s;
   }
-  button:hover { background: #d4b05a; }
+  button:hover { background: #3c5768; }
   .error {
     font-size: 12px;
     color: #c62828;
@@ -133,8 +133,53 @@
   }
   .back:hover { color: var(--gold); }
 </style>
+<meta name="theme-color" content="#718e9f">
+<style id="starton-palette">
+
+/* STARTON — silver / slate / ice. Inline so closed routes need no asset bypass. */
+:root {
+  --starton-ink:#273640;
+  --starton-slate:#476474;
+  --starton-ice:#d5e9f6;
+  --starton-paper:#f5f8fa;
+  --starton-line:rgba(51,78,95,.18);
+  --starton-sheen:
+    radial-gradient(ellipse at 86% 30%,rgba(190,218,237,.68),transparent 48%),
+    radial-gradient(ellipse at 48% 90%,rgba(145,179,201,.40),transparent 60%),
+    linear-gradient(112deg,#476170 0%,#617e8e 55%,#7f9eaf 100%);
+  --starton-silver:linear-gradient(115deg,#e5edf2 0%,#f9fcfe 46%,#dce8f0 100%);
+  --text:#273640;
+  --text-dim:#52636f;
+  --text-muted:#627580;
+  --border:var(--starton-line);
+}
+html { color-scheme:light; }
+body { -webkit-font-smoothing:antialiased; }
+::selection { color:#fff; background:#476474; }
+:is(a,button,input,select,textarea):focus-visible {
+  outline:2px solid #547f98; outline-offset:4px;
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto !important; }
+  *,*::before,*::after { animation-duration:.01ms !important; animation-delay:0ms !important; transition-duration:.01ms !important; }
+  .reveal,.reveal-left,.reveal-right,.reveal-scale,.hero h1 .word,.hero-eyebrow,.hero-sub,.hero-actions,.stats-strip {
+    opacity:1 !important; transform:none !important;
+  }
+}
+
+body { background:var(--starton-sheen); }
+.box { background:rgba(245,250,253,.95); border-color:rgba(234,247,255,.65); border-radius:5px; box-shadow:0 20px 80px rgba(35,58,74,.12); }
+.box::before { background:linear-gradient(90deg,#68899e,#caddeb,#68899e); }
+.box input { background:#fff; border-color:#c3d3de; border-radius:3px; }
+.box button { background:var(--starton-sheen); border-radius:3px; }
+.box button:hover { background:#476474; }
+.box-sub { color:#52636f; }
+.back { color:#526875; }
+@media(max-width:480px) { .box { padding:40px 24px; } }
+
+</style>
 </head>
-<body>
+<body data-starton-theme="access" data-starton-page="accesso-investitori">
 <div class="box">
   <span class="logo">S T A R T O N</span>
   <div class="box-tag">Area riservata</div>
@@ -161,3 +206,4 @@
 </script>
 </body>
 </html>
+
