@@ -114,11 +114,18 @@ body { color:var(--starton-ink); background:radial-gradient(ellipse 75% 420px at
 :is(input,textarea,select) { accent-color:var(--starton-slate); }
 
 </style>
+<style id="starton-brand-mark">
+/* Original Starton cursor, unchanged: 32px ring, 1px stroke, 8px center. */
+.starton-brand{position:relative;display:inline-flex!important;align-items:center;gap:18px;vertical-align:middle}
+.starton-brand::before{content:'';box-sizing:border-box;display:block;flex:0 0 32px;width:32px;height:32px;border:1px solid rgba(71,100,116,0.5);border-radius:50%;letter-spacing:normal}
+.starton-brand::after{content:'';position:absolute;left:16px;top:50%;width:8px;height:8px;background:#476474;border-radius:50%;transform:translate(-50%,-50%);letter-spacing:normal}
+@media(max-width:600px){nav,.page-header{flex-wrap:wrap;row-gap:14px}}
+</style>
 </head>
 <body data-starton-theme="app" data-starton-page="dossier">
 
 <header class="page-header">
-  <a href="index.html" class="logo">S T A R T <span>O</span> N</a>
+  <a href="index.html" class="logo starton-brand"><span class="starton-wordmark" style="color:inherit">S T A R T <span>O</span> N</span></a>
   <a class="back-link" onclick="history.back()">← Torna al report</a>
 </header>
 

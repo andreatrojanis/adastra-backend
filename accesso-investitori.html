@@ -178,10 +178,17 @@ body { background:var(--starton-sheen); }
 @media(max-width:480px) { .box { padding:40px 24px; } }
 
 </style>
+<style id="starton-brand-mark">
+/* Original Starton cursor, unchanged: 32px ring, 1px stroke, 8px center. */
+.starton-brand{position:relative;display:inline-flex!important;align-items:center;gap:18px;vertical-align:middle}
+.starton-brand::before{content:'';box-sizing:border-box;display:block;flex:0 0 32px;width:32px;height:32px;border:1px solid rgba(71,100,116,0.5);border-radius:50%;letter-spacing:normal}
+.starton-brand::after{content:'';position:absolute;left:16px;top:50%;width:8px;height:8px;background:#476474;border-radius:50%;transform:translate(-50%,-50%);letter-spacing:normal}
+@media(max-width:600px){nav,.page-header{flex-wrap:wrap;row-gap:14px}}
+</style>
 </head>
 <body data-starton-theme="access" data-starton-page="accesso-investitori">
 <div class="box">
-  <span class="logo">S T A R T O N</span>
+  <span class="logo starton-brand"><span class="starton-wordmark" style="color:inherit">S T A R T O N</span></span>
   <div class="box-tag">Area riservata</div>
   <div class="box-title">Accesso Investitori</div>
   <p class="box-sub">Inserisci il codice di accesso per visualizzare il documento riservato agli investitori.</p>

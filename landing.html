@@ -340,6 +340,13 @@ footer { background:var(--starton-silver); }
 }
 
 </style>
+<style id="starton-brand-mark">
+/* Original Starton cursor, unchanged: 32px ring, 1px stroke, 8px center. */
+.starton-brand{position:relative;display:inline-flex!important;align-items:center;gap:18px;vertical-align:middle}
+.starton-brand::before{content:'';box-sizing:border-box;display:block;flex:0 0 32px;width:32px;height:32px;border:1px solid rgba(71,100,116,0.5);border-radius:50%;letter-spacing:normal}
+.starton-brand::after{content:'';position:absolute;left:16px;top:50%;width:8px;height:8px;background:#476474;border-radius:50%;transform:translate(-50%,-50%);letter-spacing:normal}
+@media(max-width:600px){nav,.page-header{flex-wrap:wrap;row-gap:14px}}
+</style>
 </head>
 <body data-starton-theme="marketing" data-starton-page="landing">
 
@@ -349,7 +356,7 @@ footer { background:var(--starton-silver); }
 
 <nav id="nav">
   <div style="display:flex; flex-direction:column; gap:2px;">
-    <div class="nav-logo">S T A R T O N</div>
+    <div class="nav-logo starton-brand"><span class="starton-wordmark" style="color:inherit">S T A R T O N</span></div>
   </div>
   <div style="display:flex; align-items:center; gap:24px;">
     <a href="/accesso-investitori" class="nav-investor" style="color:#273640; border:1px solid rgba(39,54,64,0.3); padding:6px 14px; font-family:var(--fv); font-size:10px; letter-spacing:0.15em; text-transform:uppercase; text-decoration:none;">Investitori</a>
@@ -571,7 +578,7 @@ footer { background:var(--starton-silver); }
 
 <footer>
   <div style="display:flex; flex-direction:column; gap:3px;">
-    <div class="footer-logo">S T A R T O N</div>
+    <div class="footer-logo starton-brand"><span class="starton-wordmark" style="color:inherit">S T A R T O N</span></div>
   </div>
   <div class="footer-copy">Puglia · Italia · 2026 · Deposito registrazione in corso</div>
 </footer>
